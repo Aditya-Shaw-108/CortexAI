@@ -1,0 +1,15 @@
+.Auth-pg-container button {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.Auth-pg-container button:hover {
+    background-color: #1d4ed8;
+}
