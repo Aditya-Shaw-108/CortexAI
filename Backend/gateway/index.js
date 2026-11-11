@@ -3,6 +3,8 @@ const express = require('express');
 const proxy = require('express-http-proxy');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
+const protected = require('./middleware/auth.middleware');
+const getmeController = require('./controllers/getme')
 
 const app = express();
 const PORT = process.env.PORT;
@@ -13,13 +15,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(cors({
-    origin: 'http://localhost:5173',
+    origin: process.env.FRONTEND_URL,
     credentials: true
 }));
 
-
+app.get('/api/getme',protected,getmeController)
 app.use('/api/auth/',proxy(process.env.AUTH_SECRET))
-
 app.get('/',(req,res)=>{
     res.json({
         message:"GateWay is running",

@@ -1,8 +1,48 @@
-*{
-  margin:0;
+/* ==========================================
+   1. GLOBAL RESET & BASE STYLES
+   ========================================== */
+* {
+  margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #111;
-  color: #fff;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ==========================================
+   2. DESIGN SYSTEM ROOT VARIABLES
+   ========================================== */
+:root {
+  /* Canvas & Containers (Rich Matte Black Palette) */
+  --bg-primary: #0b0b0e;        /* Main page background */
+  --bg-card: #141419;           /* Card / Container background */
+  --bg-elevated: #1e1e24;       /* Hover states / Elevated surfaces */
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-active: rgba(255, 255, 255, 0.22);
+
+  /* Typography Colors */
+  --text-main: #f4f4f5;         /* Primary headings & text */
+  --text-muted: #a1a1aa;        /* Secondary text / descriptions */
+
+  /* High-Contrast Action / Buttons */
+  --btn-bg: #ffffff;            /* Crisp white button */
+  --btn-text: #0b0b0e;          /* Dark text for sharp contrast */
+  --btn-hover: #d4d4d8;         /* Subtle hover state */
+
+  /* Shadows & Depth */
+  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+
+  /* Border Radii */
+  --radius-lg: 14px;
+  --radius-md: 8px;
+  --radius-sm: 4px;
 }
