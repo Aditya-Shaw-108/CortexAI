@@ -6,8 +6,9 @@ import Homepg from './pages/Home/Homepg'
 import getCurrentUser from './features/getCurrentUser' 
 import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import { setUserdata } from './redux/userSlice'
+import { setUserdata , setLoading } from './redux/userSlice'
 import { useSelector } from 'react-redux';
+import ProtectedRoute from './components/ProtectedRoute'
 
 
 const App = ()=>{
@@ -16,13 +17,15 @@ const App = ()=>{
 
   useEffect(()=>{
     async function getdata(){
-      const data = await getCurrentUser()
-      dispatch(setUserdata(data))
+        const data = await getCurrentUser()
+        dispatch(setUserdata(data))
+        dispatch(setLoading(false))
     }
     getdata();
-  },[])
+  },[dispatch])
   
-  const {userData} = useSelector(state=>state.user)
+  
+  // const {userData} = useSelector(state=>state.user)
 
 
 
@@ -30,7 +33,9 @@ const App = ()=>{
 
   <Routes>
     <Route path='/auth' element={<Auth />}></Route>
-    <Route path='/' element={<Homepg />}></Route>
+
+    <Route element={<ProtectedRoute />}><Route path="/" element={<Homepg />} /></Route>
+
   </Routes>
   
   </>

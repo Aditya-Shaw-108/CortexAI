@@ -21,6 +21,7 @@ app.use(cors({
 
 app.get('/api/getme',protected,getmeController)
 app.use('/api/auth/',proxy(process.env.AUTH_SECRET))
+app.use('/api/chat/',proxy(process.env.CHAT_SECRET))
 app.get('/',(req,res)=>{
     res.json({
         message:"GateWay is running",

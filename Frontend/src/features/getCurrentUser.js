@@ -1,6 +1,6 @@
 import  api from '../../utils/axios'
 
-const getCurrentUser = async(req,res)=>{
+const getCurrentUser = async()=>{
     try{
         const {data} = await api.get('/getme');
         return data

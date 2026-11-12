@@ -1,14 +1,24 @@
-import React from 'react'
+import React, { useDebugValue, useEffect } from 'react'
 import styles from './Auth.module.css'
 import googlelogin from '../../services/auth'
 import api from '../../../utils/axios'
 import { FcGoogle } from "react-icons/fc";
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { setUserdata } from '../../redux/userSlice'
 
 const Auth = ()=>{
 
     const {userData} = useSelector(state=>state.user)
-    console.log(userData)
+    // console.log(userData)
+    const navigate = useNavigate()
+    const dispatch = useDispatch()
+
+    useEffect(() => {
+        if (userData) {
+            navigate('/', { replace: true });
+        }
+    }, [userData, navigate]);
 
     async function handleLogin (){
         try{
@@ -16,8 +26,11 @@ const Auth = ()=>{
             const response = await api.post('/auth/login',{
                 token:idToken
             })
-             console.log(response.data)
-            // handle  redirection And protected route tommorow so that the auth service be completed
+            //  console.log(response.data)
+              
+              dispatch(setUserdata(response.data))
+               navigate('/')
+        
         }catch(err){
             console.log(`error occured while calling google login`, err)
         }
