@@ -5,7 +5,7 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const protected = require('./middleware/auth.middleware');
 const getmeController = require('./controllers/getme')
-
+const proxyWithHeader = require('./utils/proxyWithHeader')
 const app = express();
 const PORT = process.env.PORT;
 
@@ -21,7 +21,7 @@ app.use(cors({
 
 app.get('/api/getme',protected,getmeController)
 app.use('/api/auth/',proxy(process.env.AUTH_SECRET))
-app.use('/api/chat/',proxy(process.env.CHAT_SECRET))
+app.use('/api/',protected,proxyWithHeader(process.env.CHAT_SECRET))
 app.get('/',(req,res)=>{
     res.json({
         message:"GateWay is running",

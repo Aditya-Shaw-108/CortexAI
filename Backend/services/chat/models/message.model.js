@@ -3,13 +3,18 @@ const mongoose = require('mongoose');
 const msgSchema = mongoose.Schema({
     conversationId:{
         type: mongoose.Schema.Types.ObjectId,
-        ref:"Conversation"
+        ref:"Conversation",
+        required: true
     },
     role:{
         type:String,
-        enum:["user","assistant"]
+        enum:["user","assistant"],
+        required: true
     },
-    content:String,
+    content:{
+        type: String,
+        required: true
+    },
 },{timestamps:true})
 
 const msgModel = mongoose.model("Message",msgSchema);
