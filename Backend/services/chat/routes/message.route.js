@@ -3,7 +3,7 @@ const {createMessage,getMessage} = require('../controllers/message.controller');
 
 const router = express.Router()
 
-router.post("/:id", createMessage);
-router.get("/:id", getMessage);
+router.post("/createMessage/:id", createMessage);
+router.get("/getMessage/:id", getMessage);
 
 module.exports = router;
