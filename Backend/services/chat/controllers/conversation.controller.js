@@ -2,9 +2,9 @@ const conversationModel = require("../models/conversation.model");
 
 const createConversation = async (req,res)=>{
     try{
-        console.log(req.body)
+        // console.log(req.body)
         const {title} = req.body;
-        console.log(req.body)
+        // console.log(req.body)
         const userId = req.headers["x-user-id"];
 
         if(!userId){
