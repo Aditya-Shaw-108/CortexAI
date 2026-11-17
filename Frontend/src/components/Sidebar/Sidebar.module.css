@@ -144,6 +144,12 @@
   color: var(--text-main);
 }
 
+.sidebar-container-convo-container-convos.active {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  color: var(--text-main);
+}
+
 .sidebar-container-bottomMost-userDisplay {
   width: 100%;
   background-color: var(--bg-card);
@@ -164,11 +170,19 @@
   border-color: var(--border-active);
 }
 
-.sidebar-container-bottomMost-userDisplay > svg:first-child {
-  font-size: 16px;
+.sidebar-container-bottomMost-userDisplay > svg {
+  font-size: 20px;
   color: var(--text-muted);
   flex-shrink: 0;
 }
+
+
+.sidebar-container-bottomMost-userDisplay img {
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 
 .sidebar-container-bottomMost-userDisplay-nameAndplan {
   display: flex;
@@ -197,7 +211,7 @@
 }
 
 .sidebar-container-bottomMost-userDisplay svg {
-  font-size: 16px;
+  font-size: 20px;
   color: var(--text-muted);
   cursor: pointer;
   transition: color 0.2s ease;

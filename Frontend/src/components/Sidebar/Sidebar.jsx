@@ -1,6 +1,7 @@
 import React from 'react'
 import styles from './Sidebar.module.css'
 import { BsLayoutSidebar } from "react-icons/bs";
+import { BsLayoutSidebarReverse } from "react-icons/bs";
 import { FaPlus } from "react-icons/fa6";
 import { CiChat1 } from "react-icons/ci";
 import { FaUser } from "react-icons/fa";
@@ -8,27 +9,40 @@ import { RiCoinsFill } from "react-icons/ri";
 import { IoLogOutOutline } from "react-icons/io5";
 import { useEffect,useState } from 'react';
 import getConversations from '../../features/getConversations';
-import {setConversations,addConversation} from '../../redux/conversationSlice';
+import {setConversations,addConversation,setSelectedConversation} from '../../redux/conversationSlice';
 import createConversation from '../../features/createConversation';
 import { useDispatch ,useSelector } from 'react-redux';
+import logout from '../../features/logout';
+import { setUserdata } from '../../redux/userSlice';
 
 
 const Sidebar = ()=>{
 
+    const [sidebarCollapse,setSidebarCollapse] = useState(false)
+    const [activeConvo, setActiveConvo] = useState(null);
+    
     const dispatch = useDispatch();
 
     const conversations = useSelector(
         (state) => state.conversation.conversations
     );
+    const  selectedConversation= useSelector(
+        (state) => state.conversation.selectedConversation
+    )
+    const userData = useSelector(
+        (state) => state.user.userData,
+    );
+
+    const avatar = userData?.user?.avatar || "";
 
     useEffect(()=>{
          const fetchConvo= async()=>{
-            try {
-            const data = await getConversations();
-            dispatch(setConversations(data.convo));
-        } catch (err) {
-            console.log(err);
-        }
+            try{
+                const data = await getConversations();
+                dispatch(setConversations(data.convo));
+            }catch (err) {
+                console.log(err);
+           }
          }
          fetchConvo()
     },[])
@@ -36,19 +50,77 @@ const Sidebar = ()=>{
     const handleNewChat = async()=>{
         try{
             const data = await createConversation()
+            console.log(data)
             dispatch(addConversation(data.convo))
-
-            // console.log(conversations)
         }catch (err) {
             console.log(err);
         }
     }
 
+    const handleLogout = async()=>{
+        try{
+            console.log("hi")
+            const data = await logout()
+            dispatch(setUserdata(null))
+            console.log(data)
+        }catch (err) {
+            console.log(err);
+        }
+    }
+
+    const handleSidebarCollapse = ()=>{
+        sidebarCollapse? setSidebarCollapse(false) : setSidebarCollapse(true)
+    }
+
+    const handleConvo = (convoId)=>{
+        console.log(convoId)
+        setActiveConvo(convoId)
+        dispatch(setSelectedConversation(convoId))
+    }
+
+    if(sidebarCollapse==true){
+
+        return (
+            <div className={styles['sidebar-container']} style={{width:"80px"}}>
+
+        <div className={styles['sidebar-container-topmost-appNameDisplay']} style={{display: "flex",alignItems: "center",justifyContent: "center"}}>
+            <BsLayoutSidebarReverse onClick={handleSidebarCollapse}/>
+            
+        </div>
+
+        <div className={styles['sidebar-container-newChat-btn']} onClick={handleNewChat}>
+            <FaPlus />
+        </div>
+
+        <div className={styles['sidebar-container-convo-container']}>
+  
+
+            {conversations.map((convo,idx)=>(
+                <div key={idx} onClick={()=>handleConvo(convo._id)} 
+                   className={`${styles['sidebar-container-convo-container-convos']} ${activeConvo === convo._id ? styles.active : ""}`}  style={{display: "flex",alignItems: "center",justifyContent: "center"}}>
+                    <CiChat1 />
+            </div>
+            ))}
+        </div>
+
+        <div className={styles['sidebar-container-bottomMost-userDisplay']} style={{display: "flex",alignItems: "center",justifyContent: "center"}}>
+            {avatar ?( <img src={avatar}  referrerPolicy="no-referrer" alt="user" /> ):(<FaUser />)}
+
+        </div>
+
+    </div>
+        )
+
+
+    }
+
+
     return<>
+
     <div className={styles['sidebar-container']}>
 
         <div className={styles['sidebar-container-topmost-appNameDisplay']}>
-            <BsLayoutSidebar />
+            <BsLayoutSidebar onClick={handleSidebarCollapse}/>
             <h2>CortexAI</h2>
             <span>free</span>
         </div>
@@ -59,36 +131,29 @@ const Sidebar = ()=>{
         </div>
 
         <div className={styles['sidebar-container-convo-container']}>
-            <span>Recent</span>
-
-            {/* <div className={styles['sidebar-container-convo-container-convos']}>
-            <CiChat1 />
-            <p>New Chat</p>
-            
-            </div> */}
+  
+            {conversations.length=== 0 ? ( <span>No recent conversations</span> ) : (<span>Recent</span>)}
 
             {conversations.map((convo,idx)=>(
-                <div key={idx} className={styles['sidebar-container-convo-container-convos']}>
+                <div key={idx} onClick={()=>handleConvo(convo._id)} 
+                   className={`${styles['sidebar-container-convo-container-convos']} ${activeConvo === convo._id ? styles.active : ""}`}>
                     <CiChat1 />
                    <p>{convo.title}</p>
             
             </div>
             ))}
-
-            
-
-            
-
         </div>
 
         <div className={styles['sidebar-container-bottomMost-userDisplay']}>
-            <FaUser />
+            {avatar ?( <img src={avatar}  referrerPolicy="no-referrer" alt="user" /> ):(<FaUser />)}
+
+ 
             <div className={styles['sidebar-container-bottomMost-userDisplay-nameAndplan']}>
-                <p>Aditya Shaw</p>
+                <p>{userData?.user?.name || 'User'}</p>
                 <span>free</span>
             </div>
             <RiCoinsFill />
-            <IoLogOutOutline />
+            <IoLogOutOutline onClick={handleLogout}/>
 
         </div>
 
