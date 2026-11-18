@@ -3,7 +3,7 @@ import api from '../../utils/axios'
 
 const createConversation = async ()=>{
     try{
-        const response = await api.post('/chat/conversations/',{title:"New Chat"});
+        const response = await api.post('/chat/conversations/');
         const data = response.data;
         return data;
     }catch(err){

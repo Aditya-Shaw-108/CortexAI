@@ -71,11 +71,11 @@ const getMessage = async (req,res)=>{
             conversationId
         }).sort({ createdAt: 1 });
 
-        if (message.length === 0) {
-            return res.status(404).json({
-            message: "Messages not found"
-            });
-        }
+        // if (message.length === 0) {
+        //     return res.status(404).json({
+        //     message: "Messages not found"
+        //     });
+        // }
 
 
 

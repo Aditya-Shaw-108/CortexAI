@@ -72,10 +72,10 @@ const Sidebar = ()=>{
         sidebarCollapse? setSidebarCollapse(false) : setSidebarCollapse(true)
     }
 
-    const handleConvo = (convoId)=>{
-        console.log(convoId)
+    const handleConvo = (convoId,title)=>{
+        // console.log(convoId)
         setActiveConvo(convoId)
-        dispatch(setSelectedConversation(convoId))
+        dispatch(setSelectedConversation({convoId,title}))
     }
 
     if(sidebarCollapse==true){
@@ -135,7 +135,7 @@ const Sidebar = ()=>{
             {conversations.length=== 0 ? ( <span>No recent conversations</span> ) : (<span>Recent</span>)}
 
             {conversations.map((convo,idx)=>(
-                <div key={idx} onClick={()=>handleConvo(convo._id)} 
+                <div key={idx} onClick={()=>handleConvo(convo._id,convo.title)} 
                    className={`${styles['sidebar-container-convo-container-convos']} ${activeConvo === convo._id ? styles.active : ""}`}>
                     <CiChat1 />
                    <p>{convo.title}</p>

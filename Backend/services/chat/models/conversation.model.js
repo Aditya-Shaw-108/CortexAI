@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const conversationSchema = mongoose.Schema({
     title:{
         type:String,
-        default:"New Conversation",
+        default:"New Chat",
     },
     userId: {
         type: mongoose.Schema.Types.ObjectId,
