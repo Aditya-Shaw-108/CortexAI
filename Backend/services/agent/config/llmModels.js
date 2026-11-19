@@ -7,6 +7,7 @@ const  ollama = new ChatOllama({
     model: "qwen3.5:4b",
     baseUrl: "http://127.0.0.1:11434",
     temperature: 0,
+    think: false
     
 });
 
@@ -23,7 +24,7 @@ const JAN_Qwen = new ChatOpenAI({
 
 const getModel =(agent)=>{
     switch(agent){
-        case "coding" : return ollama;
+        case "chat" : return ollama;
         case "router" : return ollama;
         default: return JAN_Qwen;
     }

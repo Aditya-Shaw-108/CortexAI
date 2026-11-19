@@ -1,0 +1,108 @@
+.chatInput-Container {
+  width: 100%;
+  min-height: 108px;
+  margin: 0 auto 0 auto;
+  padding: 12px 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chatInput-Container:focus-within {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-active);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.chatInput-Container textarea {
+  width: 100%;
+  min-height: 44px;
+  max-height: 180px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-y: auto;
+}
+
+.chatInput-Container textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Bottom Icons Row */
+.chatInput-Container-icons {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chatInput-Container-icons-left-sideicon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chatInput-Container-icons-paperclip,
+.chatInput-Container-icons-mic {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.chatInput-Container-icons-paperclip:hover,
+.chatInput-Container-icons-mic:hover {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+}
+
+.chatInput-Container-icons-paperclip:active,
+.chatInput-Container-icons-mic:active {
+  transform: scale(0.95);
+}
+
+.chatInput-Container-icons-right-sideicon {
+  display: flex;
+  align-items: center;
+}
+
+.chatInput-Container-icons-right-sideicon button {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--btn-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.chatInput-Container-icons-right-sideicon button:hover {
+  background-color: var(--btn-hover);
+  border-color: var(--btn-hover);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.12);
+}
+
+.chatInput-Container-icons-right-sideicon button:active {
+  transform: scale(0.95);
+}
+

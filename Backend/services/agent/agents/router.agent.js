@@ -1,7 +1,10 @@
-import getModel from "../config/llmModels"
+import getModel from "../config/llmModels.js"
 
 const routerAgent = async (state) =>{
     const llm =  getModel("router");
+
+   //  console.log("Router State:", state);
+   //  console.log("User Prompt:", state.prompt);
     const prompt = `You are an intelligent AI workflow router.
 
 Your ONLY responsibility is to analyze the user's query
@@ -90,8 +93,10 @@ vision
 
 USER QUERY: ${state.prompt}`
 
+// console.log(prompt)
+
     const response = await llm.invoke(prompt);
-    console.log(response);
+   //  console.log(response);
     return{
         ...state,
         agent: response.content.trim().toLowerCase()

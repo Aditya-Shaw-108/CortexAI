@@ -1,6 +1,9 @@
-import getModel from "../config/llmModels";
+import getModel from "../config/llmModels.js";
 
 const chatAgent = async (state) =>{
+
+    // console.log("Chat Agent Executed!");
+    // console.log("User Prompt:", state.prompt);
 
     const llm =  getModel("chat");
     const systemPrompt = `
@@ -38,7 +41,7 @@ const chatAgent = async (state) =>{
             content: state.prompt
         }
     ])
-
+    // console.log(response)
     return{
         ...state,
         aiResponse:response.content

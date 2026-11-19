@@ -2,6 +2,7 @@
 import React from "react";
 import styles from './MessageList.module.css'
 import { useSelector } from "react-redux";
+import MessageBubble from "../../MessageBubble/MessageBubble";
 
 const MessageList = ()=>{
 
@@ -30,7 +31,14 @@ const MessageList = ()=>{
     }
 
     return(
-        <div>hola amigo kaise ho thik ho</div>
+        <div className={styles['messageList-container']}>
+           {allMessage?.map((msg,idx)=>(
+            <div className={styles['messageList-container-messageses']} key={idx}>
+                {msg.content}
+            </div>
+            // <MessageBubble msg={msg?.content} role={msg?.role}/>
+           ))} 
+        </div>
     )
 }
 

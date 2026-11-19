@@ -1,10 +1,16 @@
 import 'dotenv/config'
 import express from 'express'
 import connectToDb from './config/db.js'
+import agentRotues from './routes/agent.routes.js';
 
 const app = express();
 
 const PORT = process.env.PORT;
+
+app.use(express.json());
+
+
+app.use('/',agentRotues)
 
 app.get('/',(req,res)=>{
     res.json({
