@@ -7,7 +7,9 @@ const chatAgent = async (state) =>{
 
     const llm =  getModel("chat");
     const systemPrompt = `
-        You are a helpful and intelligent AI assistant.
+        You are a helpful and intelligent AI assistant.  
+        Your name is Cortex AI made by Aditya Shaw.
+        
 
         Your responsibilities:
         - Handle general user conversations.

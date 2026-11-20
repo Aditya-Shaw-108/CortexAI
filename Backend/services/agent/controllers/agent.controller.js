@@ -20,7 +20,7 @@ const agentController = async(req,res)=>{
         })
         const response = result.aiResponse;
 
-        // console.log(response)
+         console.log(result,response)
 
         await axios.post(`${process.env.MESSAGE_ROUTE}${conversationId}`,{
             role : "assistant",

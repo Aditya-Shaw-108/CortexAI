@@ -3,14 +3,24 @@ import React from "react";
 import styles from './MessageList.module.css'
 import { useSelector } from "react-redux";
 import MessageBubble from "../../MessageBubble/MessageBubble";
+import { useRef } from "react";
+import { useEffect } from "react";
 
 const MessageList = ()=>{
 
     const user = useSelector(state=>state.user.userData)
     const allMessage = useSelector(state=>state.message.messages)
     const selectedConversation = useSelector(state=> state.conversation.selectedConversation)
+     
+    const messageEndRef = useRef(null);
 
-    
+    useEffect(() => {
+        messageEndRef.current?.scrollIntoView({
+            behavior: "smooth"
+        });
+    }, [allMessage]);
+
+
 
     if(allMessage.length===0 ||  !selectedConversation ){
         return(
@@ -33,11 +43,9 @@ const MessageList = ()=>{
     return(
         <div className={styles['messageList-container']}>
            {allMessage?.map((msg,idx)=>(
-            <div className={styles['messageList-container-messageses']} key={idx}>
-                {msg.content}
-            </div>
-            // <MessageBubble msg={msg?.content} role={msg?.role}/>
+             <MessageBubble key={idx} msg={msg?.content} role={msg?.role}/>
            ))} 
+           <div ref={messageEndRef}></div>
         </div>
     )
 }
