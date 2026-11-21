@@ -7,28 +7,25 @@ import { useSelector } from "react-redux";
 import getMsg from "../../../features/getMessages";
 import { useDispatch } from "react-redux";
 import { setMessages } from "../../../redux/messageSlice";
-import { setSkipNextFetch } from "../../../redux/conversationSlice";
+
 
 const ChatArea = ()=>{
 
     const dispatch = useDispatch();
 
-    const selectedConversation = useSelector(state=> state.conversation.selectedConversation)
-    const skipNextFetch = useSelector(state => state.conversation.skipNextFetch);
+    const convoID = useSelector(state=> state.conversation.convoID)
 
     useEffect(()=>{
-        if (skipNextFetch) {
-            dispatch(setSkipNextFetch(false));
-            return;
-        }
+        if(!convoID) return
+
         const msglist = async ()=>{
-            const id = selectedConversation?.convoId
+            const id = convoID
             const data = await getMsg(id)
             dispatch(setMessages(data.data))
         }
-        if(selectedConversation) msglist()
+        if(convoID) msglist()
 
-    },[selectedConversation])
+    },[convoID])
 
     
     return(

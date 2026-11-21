@@ -10,7 +10,7 @@ const agentController = async(req,res)=>{
         // console.log(conversationId,prompt)
         // console.log(`${process.env.MESSAGE_ROUTE}${conversationId}`)
 
-        await axios.post(`${process.env.MESSAGE_ROUTE}${conversationId}`,{
+        await axios.post(`${process.env.MESSAGE_ROUTE}messages/createMessage/${conversationId}`,{
             role : "user",
             content: prompt, 
         })
@@ -22,7 +22,7 @@ const agentController = async(req,res)=>{
 
          console.log(result,response)
 
-        await axios.post(`${process.env.MESSAGE_ROUTE}${conversationId}`,{
+        await axios.post(`${process.env.MESSAGE_ROUTE}messages/createMessage/${conversationId}`,{
             role : "assistant",
             content: response, 
         })

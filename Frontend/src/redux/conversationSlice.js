@@ -5,8 +5,8 @@ export const conversationSlice = createSlice({
     name: 'conversation',
     initialState:{
         conversations:[],
-        selectedConversation:null,
-        skipNextFetch: false,
+        convoID:null,
+        convoTitle:null,
     },
     reducers:{
         setConversations:(state,action)=>{
@@ -15,16 +15,16 @@ export const conversationSlice = createSlice({
         addConversation:(state,action)=>{
             state.conversations.unshift(action.payload)
         },
-        setSelectedConversation:(state,action)=>{
-            state.selectedConversation = action.payload
+        setConvoTitle:(state,action)=>{
+            state.convoTitle = action.payload
         },
-        setSkipNextFetch: (state, action) => {
-            state.skipNextFetch = action.payload;
+        setConvoID:(state,action)=>{
+            state.convoID = action.payload
         }
     }
 })
 
-export const { setConversations, addConversation, setSelectedConversation, setSkipNextFetch } = conversationSlice.actions;
+export const { setConversations, addConversation,  setConvoTitle, setConvoID } = conversationSlice.actions;
 
 export default conversationSlice.reducer;
 

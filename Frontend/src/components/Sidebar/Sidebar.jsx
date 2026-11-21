@@ -9,11 +9,12 @@ import { RiCoinsFill } from "react-icons/ri";
 import { IoLogOutOutline } from "react-icons/io5";
 import { useEffect,useState } from 'react';
 import getConversations from '../../features/getConversations';
-import {setConversations,addConversation,setSelectedConversation} from '../../redux/conversationSlice';
+import {setConversations, setConvoID, setConvoTitle} from '../../redux/conversationSlice';
 import createConversation from '../../features/createConversation';
 import { useDispatch ,useSelector } from 'react-redux';
 import logout from '../../features/logout';
 import { setUserdata } from '../../redux/userSlice';
+import { setMessages } from '../../redux/messageSlice';
 
 
 const Sidebar = ()=>{
@@ -23,15 +24,10 @@ const Sidebar = ()=>{
     
     const dispatch = useDispatch();
 
-    const conversations = useSelector(
-        (state) => state.conversation.conversations
-    );
-    const  selectedConversation= useSelector(
-        (state) => state.conversation.selectedConversation
-    )
-    const userData = useSelector(
-        (state) => state.user.userData,
-    );
+    const conversations = useSelector((state) => state.conversation.conversations);
+    const convoTitle = useSelector((state)=> state.conversation.convoTitle)
+
+    const userData = useSelector((state) => state.user.userData);
 
     const avatar = userData?.user?.avatar || "";
 
@@ -45,13 +41,14 @@ const Sidebar = ()=>{
            }
          }
          fetchConvo()
-    },[])
+    },[convoTitle])
 
     const handleNewChat = async()=>{
         try{
-            const data = await createConversation()
-            console.log(data)
-            dispatch(addConversation(data.convo))
+            //const data = await createConversation()
+            dispatch(setMessages([]))
+            dispatch(setConvoID(null))
+            dispatch(setConvoTitle(null))
         }catch (err) {
             console.log(err);
         }
@@ -73,9 +70,9 @@ const Sidebar = ()=>{
     }
 
     const handleConvo = (convoId,title)=>{
-        // console.log(convoId)
         setActiveConvo(convoId)
-        dispatch(setSelectedConversation({convoId,title}))
+        dispatch(setConvoTitle(title))
+        dispatch(setConvoID(convoId))
     }
 
     if(sidebarCollapse==true){
@@ -138,7 +135,9 @@ const Sidebar = ()=>{
                 <div key={idx} onClick={()=>handleConvo(convo._id,convo.title)} 
                    className={`${styles['sidebar-container-convo-container-convos']} ${activeConvo === convo._id ? styles.active : ""}`}>
                     <CiChat1 />
-                   <p>{convo.title}</p>
+                   <p>{convo?.title}</p>
+                    {/* <p>{convoTitle}</p>
+                    {convoTitle?<p>{convoTitle?.title}</p>:<p>{convo.title}</p>} */}
             
             </div>
             ))}

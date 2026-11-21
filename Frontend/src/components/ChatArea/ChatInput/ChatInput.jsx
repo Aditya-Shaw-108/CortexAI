@@ -1,20 +1,29 @@
-import React, { useState } from "react";
+import React, { useRef, useState, useEffect} from "react";
 import styles from './ChatInput.module.css'
 import { GoPaperclip } from "react-icons/go";
 import { IoMicSharp } from "react-icons/io5";
 import { LuSendHorizontal } from "react-icons/lu";
-import { useDispatch, useSelector , useStore } from "react-redux";
+import { useDispatch, useSelector} from "react-redux";
 import chatAgent from "../../../features/chatAgent";
-import { setMessages,addMessage } from "../../../redux/messageSlice";
+import { addMessage } from "../../../redux/messageSlice";
 import createConversation from "../../../features/createConversation";
-import { addConversation, setSelectedConversation, setSkipNextFetch } from "../../../redux/conversationSlice";
+import { addConversation, setConvoID, setConvoTitle} from "../../../redux/conversationSlice";
+import updateConversation from "../../../features/updateConversation";
 
 
 
 const ChatInput = ()=>{
     const [text,setText] = useState('')
     
-    const selectedConversation = useSelector(state=> state.conversation.selectedConversation)
+    const convoId = useSelector(state=> state.conversation.convoID)
+    const convoTitle = useSelector(state => state.conversation.convoTitle)
+    const convoIdRef = useRef(convoId);
+
+    useEffect(() => {
+        convoIdRef.current = convoId;
+    },[convoId]);
+
+
     const dispatch = useDispatch()
 
     const handleKeyDown = (e) => {
@@ -28,41 +37,53 @@ const ChatInput = ()=>{
             const data = await createConversation()
             const newconvoId = data.convo._id;
             const title = data.convo.title;
-
-            dispatch(setSkipNextFetch(true));
-
             dispatch(addConversation(data.convo))
-            dispatch(setSelectedConversation({convoId:newconvoId,title}))
+            dispatch(setConvoTitle(title))
+            dispatch(setConvoID(newconvoId))
             return newconvoId
         }catch (err) {
             console.log(err);
-            dispatch(setSkipNextFetch(false));
         }
     }
 
-    const handleSendbtn = async()=>{
 
-        let convoId = selectedConversation?.convoId;
-        if (!convoId) {
-            convoId = await handleNewChat();
+
+    const handleSendbtn = async () => {
+        let currentConvoId = convoId;
+
+        if (!currentConvoId) {
+            currentConvoId = await handleNewChat();
         }
 
-        if (!convoId) {
-            console.log("no convoID",convoId)
-            return
+        if (!currentConvoId) {
+            console.log("no convoID");
+            return;
         }
 
-        console.log(convoId,text)
+        if (convoTitle === "New Chat" || !convoTitle) {
+            const title = text.trim().slice(0, 40);
 
-        dispatch(addMessage({role:"user",content:text.trim()}))
-        setText('')
-        console.log(convoId,'agent call')
-        const data = await chatAgent(text.trim(),convoId)
-        dispatch(addMessage({role:"assistant",content:data.response}))
+            await updateConversation(title, currentConvoId);
+            dispatch(setConvoTitle(title));
+        }
 
-        console.log(text)
-        console.log(data.response)
-    }
+        dispatch(addMessage({
+            role: "user",
+            content: text.trim()
+        }));
+
+        setText('');
+
+        const data = await chatAgent(text.trim(), currentConvoId);
+
+        if(convoIdRef.current === currentConvoId){
+            dispatch(addMessage({
+                role: "assistant",
+                content: data.response
+            }));
+        }
+    };
+
 
 
     return(

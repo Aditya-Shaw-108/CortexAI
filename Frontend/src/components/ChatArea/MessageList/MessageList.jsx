@@ -10,7 +10,7 @@ const MessageList = ()=>{
 
     const user = useSelector(state=>state.user.userData)
     const allMessage = useSelector(state=>state.message.messages)
-    const selectedConversation = useSelector(state=> state.conversation.selectedConversation)
+    const convoID = useSelector(state => state.conversation.convoID)
      
     const messageEndRef = useRef(null);
 
@@ -22,7 +22,7 @@ const MessageList = ()=>{
 
 
 
-    if(allMessage.length===0 ||  !selectedConversation ){
+    if(allMessage.length===0 ||  !convoID ){
         return(
             <div className={styles['messageList-container-noConvoSelected']}>
             <h1>Cortex AI</h1>
