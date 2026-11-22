@@ -26,10 +26,13 @@ const ChatInput = ()=>{
 
     const dispatch = useDispatch()
 
-    const handleKeyDown = (e) => {
+    const handleKeyDown = async (e) => {
         if (e.key === "Enter" && !e.shiftKey) {
-            handleSendbtn();
+            if(text.trim()){
+                await handleSendbtn();
+            }
         }
+        
     };
 
     const handleNewChat = async()=>{

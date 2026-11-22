@@ -15,6 +15,8 @@ import { useDispatch ,useSelector } from 'react-redux';
 import logout from '../../features/logout';
 import { setUserdata } from '../../redux/userSlice';
 import { setMessages } from '../../redux/messageSlice';
+import { MdDeleteOutline } from "react-icons/md";
+import deleteConversation from '../../features/deleteConversation';
 
 
 const Sidebar = ()=>{
@@ -52,6 +54,27 @@ const Sidebar = ()=>{
         }catch (err) {
             console.log(err);
         }
+    }
+
+
+    const handleDelete = async (convoId) => {
+    try {
+        await deleteConversation(convoId);
+
+        dispatch(setConversations(
+            conversations.filter(convo => convo._id !== convoId)
+        ));
+
+        if (activeConvo === convoId) {
+            setActiveConvo(null);
+            dispatch(setMessages([]));
+            dispatch(setConvoID(null));
+            dispatch(setConvoTitle(null));
+        }
+
+    } catch (err) {
+        console.log(err);
+    }
     }
 
     const handleLogout = async()=>{
@@ -136,9 +159,12 @@ const Sidebar = ()=>{
                    className={`${styles['sidebar-container-convo-container-convos']} ${activeConvo === convo._id ? styles.active : ""}`}>
                     <CiChat1 />
                    <p>{convo?.title}</p>
-                    {/* <p>{convoTitle}</p>
-                    {convoTitle?<p>{convoTitle?.title}</p>:<p>{convo.title}</p>} */}
-            
+                   <MdDeleteOutline
+                        onClick={(e) => {
+                        e.stopPropagation();
+                        handleDelete(convo._id);
+                        }}
+                    />
             </div>
             ))}
         </div>
