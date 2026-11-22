@@ -1,4 +1,6 @@
 const conversationModel = require("../models/conversation.model");
+const msgModel = require("../models/message.model");
+
 
 const createConversation = async (req,res)=>{
     try{
@@ -153,6 +155,10 @@ const deleteConversation  = async (req,res)=>{
                 message:"Conversation not found"
             })
         }
+
+        const msg = await msgModel.deleteMany({
+            conversationId:id
+        })
 
         return res.status(200).json({
             message: "Conversation deleted successfully",

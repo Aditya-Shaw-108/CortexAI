@@ -1,14 +1,12 @@
 import axios from 'axios'
 import graph from '../graph/graph.js';
+import { addMsg } from '../config/memory.js';
 
 
 const agentController = async(req,res)=>{
     try{
 
         const {prompt,conversationId} = req.body;
-
-        // console.log(conversationId,prompt)
-        // console.log(`${process.env.MESSAGE_ROUTE}${conversationId}`)
 
         await axios.post(`${process.env.MESSAGE_ROUTE}messages/createMessage/${conversationId}`,{
             role : "user",
@@ -20,7 +18,12 @@ const agentController = async(req,res)=>{
         })
         const response = result.aiResponse;
 
-         console.log(result,response)
+        
+
+        await addMsg(conversationId,"user",prompt)
+        await addMsg(conversationId,"assistant",response)
+
+        //  console.log(result,response)
 
         await axios.post(`${process.env.MESSAGE_ROUTE}messages/createMessage/${conversationId}`,{
             role : "assistant",

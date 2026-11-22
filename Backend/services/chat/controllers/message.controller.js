@@ -50,17 +50,17 @@ const createMessage = async (req,res)=>{
 const getMessage = async (req,res)=>{
     try{
         const conversationId = req.params.id;
-        const userId = req.headers['x-user-id'];
+        // const userId = req.headers['x-user-id'];
 
-        if(!userId){
-            return res.status(401).json({
-                message:"Unauthorized"
-            })
-        }
+        // if(!userId){
+        //     return res.status(401).json({
+        //         message:"Unauthorized"
+        //     })
+        // }
 
         const convo = await conversationModel.findOne({
             _id:conversationId,
-            userId:userId
+            // userId:userId
         })
 
         if(!convo){
