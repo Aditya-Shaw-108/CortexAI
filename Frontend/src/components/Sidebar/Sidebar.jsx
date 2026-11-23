@@ -17,6 +17,7 @@ import { setUserdata } from '../../redux/userSlice';
 import { setMessages } from '../../redux/messageSlice';
 import { MdDeleteOutline } from "react-icons/md";
 import deleteConversation from '../../features/deleteConversation';
+import getMsg from '../../features/getMessages';
 
 
 const Sidebar = ()=>{
@@ -45,6 +46,19 @@ const Sidebar = ()=>{
          fetchConvo()
     },[convoTitle])
 
+
+    useEffect(()=>{
+            if(!activeConvo) return
+    
+            const msglist = async ()=>{
+                const id = activeConvo
+                const data = await getMsg(id)
+                dispatch(setMessages(data.data))
+            }
+            if(activeConvo) msglist()
+    
+        },[activeConvo])
+
     const handleNewChat = async()=>{
         try{
             //const data = await createConversation()
@@ -59,11 +73,14 @@ const Sidebar = ()=>{
 
     const handleDelete = async (convoId) => {
     try {
+        setActiveConvo(convoId)
         await deleteConversation(convoId);
 
         dispatch(setConversations(
             conversations.filter(convo => convo._id !== convoId)
         ));
+        
+        console.log(activeConvo)
 
         if (activeConvo === convoId) {
             setActiveConvo(null);

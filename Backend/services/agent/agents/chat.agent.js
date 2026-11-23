@@ -58,12 +58,7 @@ const chatAgent = async (state) =>{
 
         const history = await getMemory(state.conversationId);
 
-        // const messages = history.map((msg) => ({
-        //     role: msg.role === "user" ? "human" : "assistant",
-        //     content: msg.content
-        // }));
-
-        const messages = (Array.isArray(history) ? history : []).map((msg) => ({
+        const messages = history.map((msg) => ({
             role: msg.role === "user" ? "human" : "assistant",
             content: msg.content
         }));
@@ -79,7 +74,7 @@ const chatAgent = async (state) =>{
             content: state.prompt
         }
     ])
-     console.log(response)
+    //  console.log(response)
     return{
         ...state,
         aiResponse:response.content

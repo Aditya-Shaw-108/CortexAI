@@ -1,9 +1,10 @@
 import api from "../../utils/axios";
 
 
-const chatAgent = async (prompt,conversationId)=>{
+const chatAgent = async (prompt,conversationId,selectedAgent)=>{
     try{
-        const response = await api.post('/agent/agentresponse/',{prompt,conversationId});
+        console.log(selectedAgent)
+        const response = await api.post('/agent/agentresponse/',{prompt,conversationId,selectedAgent});
         const data = response.data;
         return data;
     }catch(err){

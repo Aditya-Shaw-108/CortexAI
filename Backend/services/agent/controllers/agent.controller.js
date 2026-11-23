@@ -6,7 +6,8 @@ import { addMsg } from '../config/memory.js';
 const agentController = async(req,res)=>{
     try{
 
-        const {prompt,conversationId} = req.body;
+        const {prompt,conversationId,selectedAgent} = req.body;
+        
 
         await axios.post(`${process.env.MESSAGE_ROUTE}messages/createMessage/${conversationId}`,{
             role : "user",
@@ -14,16 +15,14 @@ const agentController = async(req,res)=>{
         })
 
         const result = await graph.invoke({
-            prompt,conversationId
+            prompt,conversationId,agent:selectedAgent
         })
         const response = result.aiResponse;
-
-        
 
         await addMsg(conversationId,"user",prompt)
         await addMsg(conversationId,"assistant",response)
 
-        //  console.log(result,response)
+        console.log(result)
 
         await axios.post(`${process.env.MESSAGE_ROUTE}messages/createMessage/${conversationId}`,{
             role : "assistant",

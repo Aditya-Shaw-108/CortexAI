@@ -2,10 +2,19 @@ import getModel from "../config/llmModels.js"
 
 const routerAgent = async (state) =>{
     const llm =  getModel("router");
+    
 
-   //  console.log("Router State:", state);
-   //  console.log("User Prompt:", state.prompt);
-    const prompt = `You are an intelligent AI workflow router.
+    if(state.agent && state.agent!=='auto'){
+      return{
+        ...state,
+        agent: state.agent
+      }
+    }
+
+   
+   else{
+      
+   const prompt = `You are an intelligent AI workflow router.
 
 Your ONLY responsibility is to analyze the user's query
 and select the most suitable agent to handle it.
@@ -101,6 +110,7 @@ USER QUERY: ${state.prompt}`
         ...state,
         agent: response.content.trim().toLowerCase()
     }
+   }
 }
 
 export default routerAgent

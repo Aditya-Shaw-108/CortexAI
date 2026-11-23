@@ -9,7 +9,7 @@ import { addMessage } from "../../../redux/messageSlice";
 import createConversation from "../../../features/createConversation";
 import { addConversation, setConvoID, setConvoTitle} from "../../../redux/conversationSlice";
 import updateConversation from "../../../features/updateConversation";
-
+import { Search, Code, FileText, Presentation, Eye, MessageCircle, Zap, MessageSquare, Code2, ImageIcon, Globe } from "lucide-react";
 
 
 const ChatInput = ()=>{
@@ -18,6 +18,17 @@ const ChatInput = ()=>{
     const convoId = useSelector(state=> state.conversation.convoID)
     const convoTitle = useSelector(state => state.conversation.convoTitle)
     const convoIdRef = useRef(convoId);
+    const [selectedAgent,setSelectedAgent] = useState('auto')
+
+    const agents = [
+    { id: "auto", icon: Zap, label: "Auto" },
+    { id: "chat", icon: MessageSquare, label: "Chat" },
+    { id: "coding", icon: Code2, label: "Coding" },
+    { id: "pdf", icon: FileText, label: "Pdf" },
+    { id: "ppt", icon: Presentation, label: "Ppt" },
+    { id: "vision", icon: ImageIcon, label: "Image" },
+    { id: "search", icon: Globe, label: "Search" },
+];
 
     useEffect(() => {
         convoIdRef.current = convoId;
@@ -31,8 +42,7 @@ const ChatInput = ()=>{
             if(text.trim()){
                 await handleSendbtn();
             }
-        }
-        
+        }   
     };
 
     const handleNewChat = async()=>{
@@ -48,8 +58,6 @@ const ChatInput = ()=>{
             console.log(err);
         }
     }
-
-
 
     const handleSendbtn = async () => {
         let currentConvoId = convoId;
@@ -77,7 +85,7 @@ const ChatInput = ()=>{
 
         setText('');
 
-        const data = await chatAgent(text.trim(), currentConvoId);
+        const data = await chatAgent(text.trim(), currentConvoId,selectedAgent );
 
         if(convoIdRef.current === currentConvoId){
             dispatch(addMessage({
@@ -87,10 +95,24 @@ const ChatInput = ()=>{
         }
     };
 
+    const handleAgent = async(agent) =>{
+        setSelectedAgent(agent)
+    }
+
 
 
     return(
         <div className={styles['chatInput-Container']} onKeyDown={handleKeyDown}>
+            <div className={styles['chatInput-Container-agents-container']} >
+                {agents.map((agent,idx)=>{
+                    const Icon = agent.icon
+                    return(
+                    <div key={idx} className={`${styles['chatInput-Container-agents-container-agent']} ${selectedAgent === agent.id ? styles.active : ''}`} onClick={()=>handleAgent(agent.id)}>
+                         <Icon />
+                        <span>{agent.label}</span>
+                    </div>
+                )})}
+            </div>
             <textarea id="chatInput-Container-textarea" placeholder="Ask Anything..." value={text} onChange={(e) => setText(e.target.value)}></textarea>
             <div className={styles['chatInput-Container-icons']}>
 

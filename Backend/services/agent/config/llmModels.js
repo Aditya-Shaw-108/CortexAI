@@ -32,7 +32,7 @@ const getModel =(agent)=>{
     switch(agent){
         case "chat" : return ollama;
         case "router" : return ollama;
-        default: return gemma;
+        default: return ollama;
     }
 }
 

@@ -15,17 +15,17 @@ const ChatArea = ()=>{
 
     const convoID = useSelector(state=> state.conversation.convoID)
 
-    useEffect(()=>{
-        if(!convoID) return
+    // useEffect(()=>{
+    //     if(!convoID) return
 
-        const msglist = async ()=>{
-            const id = convoID
-            const data = await getMsg(id)
-            dispatch(setMessages(data.data))
-        }
-        if(convoID) msglist()
+    //     const msglist = async ()=>{
+    //         const id = convoID
+    //         const data = await getMsg(id)
+    //         dispatch(setMessages(data.data))
+    //     }
+    //     if(convoID) msglist()
 
-    },[convoID])
+    // },[convoID])
 
     
     return(
