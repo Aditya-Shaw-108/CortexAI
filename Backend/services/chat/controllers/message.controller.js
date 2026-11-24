@@ -5,20 +5,10 @@ const msgModel = require("../models/message.model");
 const createMessage = async (req,res)=>{
     try{
         const conversationId = req.params.id;
-        const {content,role} = req.body;
-        // const userId = req.headers['x-user-id'];
-
-        // console.log(conversationId,content,role)
-
-        // if(!userId){
-        //     return res.status(401).json({
-        //         message:"Unauthorized"
-        //     })
-        // }
+        const {content,role,images} = req.body;
 
         const convo = await conversationModel.findOne({
             _id:conversationId,
-            // userId:userId
         })
 
         if(!convo){
@@ -30,7 +20,8 @@ const createMessage = async (req,res)=>{
         const message = await msgModel.create({
             content,
             conversationId,
-            role: role
+            role: role,
+            images:images,
         })
 
         return res.status(201).json({

@@ -43,7 +43,7 @@ const MessageList = ()=>{
     return(
         <div className={styles['messageList-container']}>
            {allMessage?.map((msg,idx)=>(
-             <MessageBubble key={idx} msg={msg?.content} role={msg?.role}/>
+             <MessageBubble key={idx} msg={msg?.content} role={msg?.role} images={msg?.images}/>
            ))} 
            <div ref={messageEndRef}></div>
         </div>

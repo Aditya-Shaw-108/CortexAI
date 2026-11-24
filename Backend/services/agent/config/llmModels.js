@@ -1,6 +1,6 @@
 import { ChatOpenAI } from "@langchain/openai"
 import { ChatOllama } from "@langchain/ollama"
-
+import { ChatGroq } from "@langchain/groq"
 
 const  ollama = new ChatOllama({
     // model: "llama3.2", // Changed from "llama2" to  "llama3.2")
@@ -18,6 +18,16 @@ const gemma = new ChatOllama({
     think: false
 });
 
+
+const groq = new ChatGroq({
+    model: "openai/gpt-oss-120b",
+    temperature: 0,
+    maxTokens: undefined,
+    maxRetries: 2,
+    apiKey:process.env.GROQ_API_KEY,
+    // other params...
+})
+
 // const JAN_Qwen = new ChatOpenAI({
 //     model: "Qwen3_5-2B-Uncensored-HauhauCS-Aggressive-Q4_K_M",
 //     temperature: 0,
@@ -30,7 +40,7 @@ const gemma = new ChatOllama({
 
 const getModel =(agent)=>{
     switch(agent){
-        case "chat" : return ollama;
+        case "chat" : return groq;
         case "router" : return ollama;
         default: return ollama;
     }

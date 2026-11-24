@@ -86,11 +86,12 @@ const ChatInput = ()=>{
         setText('');
 
         const data = await chatAgent(text.trim(), currentConvoId,selectedAgent );
-
+        console.log(data.images)
         if(convoIdRef.current === currentConvoId){
             dispatch(addMessage({
                 role: "assistant",
-                content: data.response
+                content: data.response,
+                images: data.images
             }));
         }
     };

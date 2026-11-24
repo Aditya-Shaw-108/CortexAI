@@ -15,6 +15,10 @@ const msgSchema = mongoose.Schema({
         type: String,
         required: true
     },
+    images:{
+        type:[String],
+        required:true
+    }
 },{timestamps:true})
 
 const msgModel = mongoose.model("Message",msgSchema);
