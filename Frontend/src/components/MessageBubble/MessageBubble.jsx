@@ -9,10 +9,10 @@ const MessageBubble = ({role,msg,images})=>{
     {role=="user"?
     (<div className={styles['MessageBubble-role-user']}><Markdown>{msg}</Markdown></div>)
     :(<div className={styles['MessageBubble-role-assistant']}>
-        <p><Markdown>{msg}</Markdown></p>
+        <Markdown>{msg}</Markdown>
         <div className={styles['MessageBubble-role-assistant-images-container']}>
             {images.map((image,idx)=>(
-            <img key={idx} src={image} alt="image" />
+            <img key={idx} src={image} alt="image" loading="lazy" onError={e => (e.target.style.display = 'none')} />
         ))}
         </div>
         </div>)}

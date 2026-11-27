@@ -18,7 +18,17 @@ const msgSchema = mongoose.Schema({
     images:{
         type:[String],
         required:true
-    }
+    },
+    artifacts:[{ 
+        id:Number,
+        category:String,
+        title:String,
+        files:[{
+            name:String,
+            content:String
+        }]
+
+    }]
 },{timestamps:true})
 
 const msgModel = mongoose.model("Message",msgSchema);

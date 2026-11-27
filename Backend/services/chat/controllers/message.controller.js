@@ -5,7 +5,8 @@ const msgModel = require("../models/message.model");
 const createMessage = async (req,res)=>{
     try{
         const conversationId = req.params.id;
-        const {content,role,images} = req.body;
+        const {content,role,images,artifacts} = req.body;
+        console.log(artifacts)
 
         const convo = await conversationModel.findOne({
             _id:conversationId,
@@ -22,6 +23,7 @@ const createMessage = async (req,res)=>{
             conversationId,
             role: role,
             images:images,
+            artifacts:artifacts
         })
 
         return res.status(201).json({
@@ -32,6 +34,7 @@ const createMessage = async (req,res)=>{
 
 
     }catch(err){
+        console.log(err)
         return res.status(500).json({
             message:`Something went Wrong ${err}`
         })

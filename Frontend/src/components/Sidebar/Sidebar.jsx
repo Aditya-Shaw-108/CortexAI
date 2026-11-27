@@ -14,7 +14,7 @@ import createConversation from '../../features/createConversation';
 import { useDispatch ,useSelector } from 'react-redux';
 import logout from '../../features/logout';
 import { setUserdata } from '../../redux/userSlice';
-import { setMessages } from '../../redux/messageSlice';
+import { setArtifacts, setMessages } from '../../redux/messageSlice';
 import { MdDeleteOutline } from "react-icons/md";
 import deleteConversation from '../../features/deleteConversation';
 import getMsg from '../../features/getMessages';
@@ -53,7 +53,9 @@ const Sidebar = ()=>{
             const msglist = async ()=>{
                 const id = activeConvo
                 const data = await getMsg(id)
+                console.log(data.data)
                 dispatch(setMessages(data.data))
+                dispatch(setArtifacts(data.artifacts))
             }
             if(activeConvo) msglist()
     

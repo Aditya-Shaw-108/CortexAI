@@ -26,13 +26,15 @@ const agentController = async(req,res)=>{
 
         await axios.post(`${process.env.MESSAGE_ROUTE}messages/createMessage/${conversationId}`,{
             role : "assistant",
-            content: response,
-            images: result.images 
+            content: result?.aiResponse,
+            images: result?.images,
+            artifacts:result?.artifacts
         })
 
         return res.status(200).json({
             response,
-            images: result.images 
+            images: result?.images,
+            artifacts:result?.artifacts
         })
 
 
