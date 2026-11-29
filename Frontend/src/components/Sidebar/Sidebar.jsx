@@ -50,13 +50,33 @@ const Sidebar = ()=>{
     useEffect(()=>{
             if(!activeConvo) return
     
-            const msglist = async ()=>{
-                const id = activeConvo
-                const data = await getMsg(id)
-                console.log(data.data)
-                dispatch(setMessages(data.data))
-                dispatch(setArtifacts(data.artifacts))
-            }
+            // const msglist = async ()=>{
+            //     const id = activeConvo
+            //     const data = await getMsg(id)
+
+
+        
+            //     console.log(data.data.at(-1).artifacts)
+            //     dispatch(setMessages(data.data))
+            //     dispatch(setArtifacts(data.data.at(-1).artifacts))
+            // }
+
+            const msglist = async () => {
+    const id = activeConvo;
+    const data = await getMsg(id);
+    const messages = (data?.data) ? data.data : [];
+
+    // Find the last message that actually has artifacts
+    const lastArtifactMsg = [...messages]
+        .reverse()
+        .find((msg) => Array.isArray(msg?.artifacts) && msg.artifacts.length > 0);
+
+    const lastArtifact = lastArtifactMsg?.artifacts?.at(-1) ?? null;
+
+    console.log(lastArtifact);
+    dispatch(setMessages(messages));
+    dispatch(setArtifacts([lastArtifact]));
+};
             if(activeConvo) msglist()
     
         },[activeConvo])
@@ -67,6 +87,7 @@ const Sidebar = ()=>{
             dispatch(setMessages([]))
             dispatch(setConvoID(null))
             dispatch(setConvoTitle(null))
+            dispatch(setArtifacts([]))
         }catch (err) {
             console.log(err);
         }

@@ -5,7 +5,7 @@ import { IoMicSharp } from "react-icons/io5";
 import { LuSendHorizontal } from "react-icons/lu";
 import { useDispatch, useSelector} from "react-redux";
 import chatAgent from "../../../features/chatAgent";
-import { addMessage } from "../../../redux/messageSlice";
+import { addMessage, setArtifacts } from "../../../redux/messageSlice";
 import createConversation from "../../../features/createConversation";
 import { addConversation, setConvoID, setConvoTitle} from "../../../redux/conversationSlice";
 import updateConversation from "../../../features/updateConversation";
@@ -86,13 +86,15 @@ const ChatInput = ()=>{
         setText('');
 
         const data = await chatAgent(text.trim(), currentConvoId,selectedAgent );
-        console.log(data.images)
+        // console.log(data.artifacts)
         if(convoIdRef.current === currentConvoId){
             dispatch(addMessage({
                 role: "assistant",
                 content: data.response,
                 images: data.images
             }));
+            console.log(data.artifacts)
+            if(data.artifacts?.length > 0) dispatch(setArtifacts(data.artifacts))
         }
     };
 

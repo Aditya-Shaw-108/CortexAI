@@ -28,9 +28,15 @@ const groq = new ChatGroq({
 })
 
 const openRouter = new ChatOpenRouter({
-  model: "deepseek/deepseek-chat",
+//   model: "deepseek/deepseek-chat",
+  model: "deepseek/deepseek-v4.1-flash-1017",
   temperature: 0,
-  maxTokens: 2500,
+  maxTokens: 8000,
+  modelKwargs: {
+        reasoning: {
+            effort: "none"
+        }
+    }
 });
 
 // const JAN_Qwen = new ChatOpenAI({

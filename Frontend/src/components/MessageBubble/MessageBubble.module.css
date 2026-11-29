@@ -1,4 +1,4 @@
-.MessageBubble-role-user {
+/* .MessageBubble-role-user {
   align-self: flex-end;
   max-width: min(75%, 640px);
   background-color: var(--bg-elevated);
@@ -21,8 +21,6 @@
 .MessageBubble-role-assistant {
   align-self: flex-start;
   max-width: min(82%, 720px);
-  /* background-color: var(--bg-card); */
-  /* border: 1px solid var(--border-subtle); */
   color: var(--text-main);
   padding: 12px 16px;
   border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 4px;
@@ -74,6 +72,191 @@
   .MessageBubble-role-user,
   .MessageBubble-role-assistant {
     max-width: 90%;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .MessageBubble-role-assistant-images-container img {
+    max-width: 100%;
+    max-height: 240px;
+  }
+} */
+
+/* 
+.MessageBubble-role-user {
+  align-self: flex-end;
+  min-width: 0;
+  max-width: min(75%, 640px);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-active);
+  color: var(--text-main);
+  padding: 12px 16px;
+  border-radius: var(--radius-lg) var(--radius-lg) 4px var(--radius-lg);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.MessageBubble-role-user p {
+  margin: 0;
+}
+
+.MessageBubble-role-assistant {
+  align-self: flex-start;
+  min-width: 0;
+  max-width: min(82%, 720px);
+  color: var(--text-main);
+  padding: 12px 16px;
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 4px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.MessageBubble-role-assistant p {
+  margin: 0 0 8px 0;
+}
+
+.MessageBubble-role-assistant p:last-child {
+  margin-bottom: 0;
+}
+
+.MessageBubble-role-assistant pre {
+  white-space: pre;
+  overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+
+.MessageBubble-role-assistant-images-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.MessageBubble-role-assistant-images-container img {
+  max-width: min(100%, 320px);
+  max-height: 320px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .MessageBubble-role-user,
+  .MessageBubble-role-assistant {
+    max-width: 90%;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .MessageBubble-role-assistant-images-container img {
+    max-width: 100%;
+    max-height: 240px;
+  }
+} */
+
+
+.MessageBubble-role-user {
+  align-self: flex-end;
+  width: fit-content;
+  min-width: 0;
+  max-width: min(70%, 600px);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-active);
+  color: var(--text-main);
+  padding: 12px 16px;
+  border-radius: var(--radius-lg) var(--radius-lg) 4px var(--radius-lg);
+  font-size: 14px;
+  line-height: 1.55;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.MessageBubble-role-user p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.MessageBubble-role-assistant {
+  align-self: flex-start;
+  width: fit-content;
+  min-width: 0;
+  max-width: min(78%, 680px);
+  color: var(--text-main);
+  padding: 12px 16px;
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 4px;
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.MessageBubble-role-assistant p {
+  margin: 0 0 8px 0;
+  white-space: pre-wrap;
+}
+
+.MessageBubble-role-assistant p:last-child {
+  margin-bottom: 0;
+}
+
+.MessageBubble-role-assistant pre {
+  white-space: pre;
+  overflow-x: auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+
+.MessageBubble-role-assistant-images-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.MessageBubble-role-assistant-images-container img {
+  max-width: min(100%, 320px);
+  max-height: 320px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .MessageBubble-role-user,
+  .MessageBubble-role-assistant {
+    max-width: 88%;
     padding: 10px 14px;
     font-size: 13px;
   }

@@ -5,17 +5,6 @@ const codingAgent = async (state) =>{
     const intentLLm = await getModel("intent");
     const llm = await getModel("coding")
 
-    const projectSchema = z.object({
-    files: z.array(
-        z.object({
-            name: z.string(),
-            content: z.string()
-        })
-    )
-});
-
-
-
     const prompt = `
 You are an Intent Analyzer for a coding agent.
 
@@ -127,15 +116,12 @@ Strict JSON Output Rules:
 
 ${state.prompt}
         `
-        // const res = await llm.invoke(prompt)
-        // console.log("1")
-        // console.log(res.content)
-        // const data = JSON.parse(res.content)
-        // console.log("2")
+        const res = await llm.invoke(prompt)
+        console.log("1")
+        console.log(res)
+        const data = JSON.parse(res.content)
+        console.log("2")
 
-        const structuredLLM = llm.withStructuredOutput(projectSchema);
-
-        const data = await structuredLLM.invoke(prompt);
         console.log(data)
         return{
             ...state,
