@@ -3,7 +3,7 @@ import getModel from "../config/llmModels.js"
 const routerAgent = async (state) =>{
     const llm =  getModel("router");
     
-
+    console.log(state.agent)
     if(state.agent && state.agent!=='auto'){
       return{
         ...state,
@@ -62,12 +62,11 @@ You have access to the following agents:
    - Summarizing or extracting information from PPT/PPTX files.
 
 6. vision
-   Purpose:
-   - Analyzing uploaded images and photographs.
-   - Understanding visual content.
-   - Identifying objects, scenes and visual elements.
-   - Reading text from images.
-   - Answering questions based on visual input.
+Purpose:
+- Generating images from text prompts.
+- Creating realistic, artistic, anime, and cinematic images.
+- Generating characters, landscapes, portraits, and scenes.
+
 
 ROUTING RULES:
 
