@@ -2,7 +2,8 @@ import getModel from "../config/llmModels.js"
 import * as z from "zod";
 
 const codingAgent = async (state) =>{
-    const intentLLm = await getModel("intent");
+    try{
+      const intentLLm = await getModel("intent");
     const llm = await getModel("coding")
 
     const prompt = `
@@ -207,6 +208,13 @@ ${state.prompt}
         ...state,
         aiResponse:data,
         artifacts:[]
+    }
+    }catch(err){
+      console.log(err)
+      return{
+        ...state,
+        aiResponse:"Failed to generate code",
+      }
     }
 
 

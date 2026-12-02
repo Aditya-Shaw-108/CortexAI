@@ -1,7 +1,8 @@
 import getModel from "../config/llmModels.js"
 
 const routerAgent = async (state) =>{
-    const llm =  getModel("router");
+   try{
+      const llm =  getModel("router");
     
     console.log(state.agent)
     if(state.agent && state.agent!=='auto'){
@@ -110,6 +111,15 @@ USER QUERY: ${state.prompt}`
         agent: response.content.trim().toLowerCase()
     }
    }
+
+   }catch(err){
+      console.log(err)
+      return{
+        ...state,
+        aiResponse:"Failed to map to required agent",
+      }
+   }
+    
 }
 
 export default routerAgent

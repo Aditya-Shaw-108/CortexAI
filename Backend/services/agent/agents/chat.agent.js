@@ -3,7 +3,9 @@ import { getMemory } from "../config/memory.js";
 
 const chatAgent = async (state) =>{
 
-    const llm =  getModel("chat");
+    try{
+
+        const llm =  getModel("chat");
 
     const searchContext=state.searchResults?`
     Web Search Results:
@@ -100,6 +102,13 @@ const chatAgent = async (state) =>{
     return{
         ...state,
         aiResponse:response.content
+    }
+    }catch(err){
+        console.log(err)
+      return{
+        ...state,
+        aiResponse:"Failed to generate response",
+      }
     }
 
 }

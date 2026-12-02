@@ -164,8 +164,9 @@ const buffer = Buffer.from(imageBase64, "base64");
 
     return{
         ...state,
-        aiResponse:`${downloadUrl}
-        link expires in 10 minute`,
+        // aiResponse:`${downloadUrl}
+        // link expires in 10 minute`,
+        aiResponse:`[Click to see](${downloadUrl})`
     }
     }catch(err){
         console.log(err)
