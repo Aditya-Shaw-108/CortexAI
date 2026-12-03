@@ -49,19 +49,8 @@ const Sidebar = ()=>{
 
     useEffect(()=>{
             if(!activeConvo) return
-    
-            // const msglist = async ()=>{
-            //     const id = activeConvo
-            //     const data = await getMsg(id)
 
-
-        
-            //     console.log(data.data.at(-1).artifacts)
-            //     dispatch(setMessages(data.data))
-            //     dispatch(setArtifacts(data.data.at(-1).artifacts))
-            // }
-
-            const msglist = async () => {
+    const msglist = async () => {
     const id = activeConvo;
     const data = await getMsg(id);
     const messages = (data?.data) ? data.data : [];
@@ -83,7 +72,6 @@ const Sidebar = ()=>{
 
     const handleNewChat = async()=>{
         try{
-            //const data = await createConversation()
             dispatch(setMessages([]))
             dispatch(setConvoID(null))
             dispatch(setConvoTitle(null))

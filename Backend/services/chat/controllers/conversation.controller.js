@@ -132,8 +132,6 @@ const updateConversation = async (req,res)=>{
     }
 }
 
-// add feature to delete all messages when a conversation is deleted 
-
 const deleteConversation  = async (req,res)=>{
     try{
         const userId = req.headers["x-user-id"];

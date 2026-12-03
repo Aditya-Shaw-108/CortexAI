@@ -10,7 +10,6 @@ import { setUserdata } from '../../redux/userSlice'
 const Auth = ()=>{
 
     const {userData} = useSelector(state=>state.user)
-    // console.log(userData)
     const navigate = useNavigate()
     const dispatch = useDispatch()
 
@@ -26,8 +25,7 @@ const Auth = ()=>{
             const response = await api.post('/auth/login',{
                 token:idToken
             })
-            //  console.log(response.data)
-              
+
               dispatch(setUserdata(response.data))
                navigate('/')
         

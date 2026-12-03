@@ -10,10 +10,6 @@ app.use(express.json())
 
 const PORT = process.env.PORT
 
-
-
-
-
 app.use('/conversations',convoRoutes);
 app.use('/messages',msgRoutes)
 

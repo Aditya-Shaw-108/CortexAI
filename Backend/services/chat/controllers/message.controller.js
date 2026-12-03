@@ -44,17 +44,9 @@ const createMessage = async (req,res)=>{
 const getMessage = async (req,res)=>{
     try{
         const conversationId = req.params.id;
-        // const userId = req.headers['x-user-id'];
-
-        // if(!userId){
-        //     return res.status(401).json({
-        //         message:"Unauthorized"
-        //     })
-        // }
 
         const convo = await conversationModel.findOne({
             _id:conversationId,
-            // userId:userId
         })
 
         if(!convo){
@@ -67,20 +59,10 @@ const getMessage = async (req,res)=>{
             conversationId
         }).sort({ createdAt: 1 });
 
-        // if (message.length === 0) {
-        //     return res.status(404).json({
-        //     message: "Messages not found"
-        //     });
-        // }
-
-
-
         return res.status(200).json({
             message: "message fetched sucessfully",
             data: message
         })
-
-
 
     }catch(err){
         return res.status(500).json({

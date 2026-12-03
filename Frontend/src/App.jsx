@@ -1,6 +1,5 @@
 import React from 'react'
 import {Routes,Route} from 'react-router-dom'
-
 import Auth from './pages/Auth/Auth'
 import Homepg from './pages/Home/Homepg'
 import getCurrentUser from './features/getCurrentUser' 
@@ -23,11 +22,6 @@ const App = ()=>{
     }
     getdata();
   },[dispatch])
-  
-  
-  // const {userData} = useSelector(state=>state.user)
-
-
 
   return <>
 

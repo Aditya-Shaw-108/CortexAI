@@ -151,11 +151,6 @@ const imageBase64 = imageRes.data.images[0];
 
 const buffer = Buffer.from(imageBase64, "base64");
 
-
-    
-    // console.log(imageRes.data)
-
-    // const buffer = Buffer.from(imageRes.data);
     const filename = `image-${randomUUID()}.png`
 
     await uploadToS3(filename,buffer,"image/png")
@@ -164,7 +159,6 @@ const buffer = Buffer.from(imageBase64, "base64");
 
     return{
         ...state,
-        // aiResponse:`${downloadUrl}
         // link expires in 10 minute`,
         aiResponse:`[Click to see](${downloadUrl})`
     }

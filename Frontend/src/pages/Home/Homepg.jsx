@@ -7,9 +7,7 @@ import Artifact from '../../components/Artifact/Artifact';
 
 const Homepg = () => {
   const {userData} = useSelector(state=>state.user)
-  // console.log(userData?.user)
-  //   console.log(userData?.user?.name)
-
+  
   return (
     <div className={styles['Home-pg-container']}>
       <Sidebar />

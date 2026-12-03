@@ -9,8 +9,7 @@ export const getMemory = async(convoId)=>{
             return JSON.parse(cached);
         }
         const message = await getMessage(convoId)
-        await redis.set(key,JSON.stringify(message),"EX",24*60*60)
-        // console.log("from memory.js",message);   
+        await redis.set(key,JSON.stringify(message),"EX",24*60*60)  
         return message;
     }catch(err){
         console.log('err occured while getting memory', err);
@@ -22,7 +21,6 @@ export const addMsg = async(convoId,role,content)=>{
         const key = `messages-${convoId}`;
         const rawMsg = await redis.get(key);
         const msg = rawMsg?JSON.parse(rawMsg):[]
-        // console.log(msg,"from memort") 
         msg.push({role,content})
         if (msg.length>20) msg.shift()
         await redis.set(key,JSON.stringify(msg),"EX",24*60*60)

@@ -3,7 +3,6 @@ import styles from './MessageBubble.module.css'
 import Markdown from 'react-markdown'
 
 const MessageBubble = ({role,msg,images})=>{
-    // console.log(msg)
     return<>
 
     {role=="user"?

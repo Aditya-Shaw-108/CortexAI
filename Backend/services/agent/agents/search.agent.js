@@ -5,7 +5,6 @@ const searchAgent = async(state) =>{
         const results = await searchTool.invoke({
         query: state.prompt,   
         });
-        // console.log("search agent=====>"  ,results.results)
         return{
             ...state,
             searchResults:results.results,

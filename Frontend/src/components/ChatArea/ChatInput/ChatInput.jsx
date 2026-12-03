@@ -86,7 +86,6 @@ const ChatInput = ()=>{
         setText('');
 
         const data = await chatAgent(text.trim(), currentConvoId,selectedAgent );
-        // console.log(data.artifacts)
         if(convoIdRef.current === currentConvoId){
             dispatch(addMessage({
                 role: "assistant",

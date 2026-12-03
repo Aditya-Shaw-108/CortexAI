@@ -118,10 +118,8 @@ Strict JSON Output Rules:
 ${state.prompt}
         `
         const res = await llm.invoke(prompt)
-        console.log("1")
         console.log(res)
         const data = JSON.parse(res.content)
-        console.log("2")
 
         console.log(data)
         return{

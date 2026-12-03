@@ -11,12 +11,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
-
-
-
-
 const PORT = process.env.PORT;
-
 connectTODb();
 
 app.use('/',authRoutes)

@@ -12,7 +12,7 @@ app.use(express.json());
 
 app.use('/',agentRotues)
 
-app.get('/',(req,res)=>{
+app.get('/health',(req,res)=>{
     res.json({
         message:'hi from agent'
     })
