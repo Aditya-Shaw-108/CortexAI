@@ -85,8 +85,6 @@ const chatAgent = async (state) =>{
             content: msg.content
         }));
 
-        console.log(systemPrompt)
-
     const response = await llm.invoke([
         {
             role:"system",

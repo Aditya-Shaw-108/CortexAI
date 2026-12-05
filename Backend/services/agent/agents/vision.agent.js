@@ -122,7 +122,7 @@ Your output must be directly usable in an AI image-generation model.
 Transform every user image idea into an exceptionally detailed, coherent, visually compelling image-generation prompt that captures the user's imagination as accurately as possible.
     User Prompt: ${state.prompt}
 `)
-    console.log(res.content)
+    
 
     const prompt = res.content.trim();
 
@@ -159,8 +159,10 @@ const buffer = Buffer.from(imageBase64, "base64");
 
     return{
         ...state,
-        // link expires in 10 minute`,
-        aiResponse:`[Click to see](${downloadUrl})`
+        aiResponse:`Image Generated Sucessfully
+        [Click to see](${downloadUrl})
+        ExpiresIn 24 hour
+        `
     }
     }catch(err){
         console.log(err)

@@ -118,10 +118,10 @@ Strict JSON Output Rules:
 ${state.prompt}
         `
         const res = await llm.invoke(prompt)
-        console.log(res)
+        // console.log(res)
         const data = JSON.parse(res.content)
 
-        console.log(data)
+        // console.log(data)
         return{
             ...state,
             aiResponse:"Code Generated Sucesfully",
