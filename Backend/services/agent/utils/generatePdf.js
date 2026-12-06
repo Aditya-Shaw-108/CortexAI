@@ -39,7 +39,7 @@ export const generatePdf = async(data)=>{
 
             doc.moveDown(0.5)
 
-            section?.points?.forEach((point) => {
+            // section?.points?.forEach((point) => {
                 doc
                 .fontSize(11)
                 .font("Helvetica")
@@ -48,7 +48,7 @@ export const generatePdf = async(data)=>{
                     textIndent: 25,
                     paragraphGap: 8
                 });
-            });
+            // });
 
             doc.moveDown(1.5);
         });
