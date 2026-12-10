@@ -9,11 +9,12 @@ import { addMessage, setArtifacts } from "../../../redux/messageSlice";
 import createConversation from "../../../features/createConversation";
 import { addConversation, setConvoID, setConvoTitle} from "../../../redux/conversationSlice";
 import updateConversation from "../../../features/updateConversation";
-import { Search, Code, FileText, Presentation, Eye, MessageCircle, Zap, MessageSquare, Code2, ImageIcon, Globe } from "lucide-react";
-
+import { FileText, Presentation, Zap, MessageSquare, Code2, ImageIcon, Globe } from "lucide-react";
+import { startRecording,stopRecording } from "../../../../utils/speechToText";
 
 const ChatInput = ()=>{
-    const [text,setText] = useState('')
+    const [text,setText] = useState('') 
+    const [recording,setRecording] = useState(false)
     
     const convoId = useSelector(state=> state.conversation.convoID)
     const convoTitle = useSelector(state => state.conversation.convoTitle)
@@ -33,7 +34,6 @@ const ChatInput = ()=>{
     useEffect(() => {
         convoIdRef.current = convoId;
     },[convoId]);
-
 
     const dispatch = useDispatch()
 
@@ -101,6 +101,25 @@ const ChatInput = ()=>{
         setSelectedAgent(agent)
     }
 
+    const handleMic = async()=>{
+        try{
+            if(recording === false){
+                setRecording(true)
+                await startRecording()
+                console.log("is recording",recording)
+            }
+            else{
+                setRecording(false)
+                const data = await stopRecording()
+                // console.log("recording stopped ",recording)
+                console.log(data)
+            }
+
+        }catch(err){
+            console.log("Error occured while using mic ",err )
+        }
+    }
+
 
 
     return(
@@ -120,7 +139,7 @@ const ChatInput = ()=>{
 
                 <div className={styles['chatInput-Container-icons-left-sideicon']}>
                     <GoPaperclip className={styles['chatInput-Container-icons-paperclip']}/>
-                    <IoMicSharp className={styles['chatInput-Container-icons-mic']}/>
+                    <IoMicSharp className={styles['chatInput-Container-icons-mic']} onClick={handleMic}/>
                 </div>
 
                 <div className={styles['chatInput-Container-icons-right-sideicon']}>

@@ -21,6 +21,14 @@ const groq = new ChatGroq({
     apiKey:process.env.GROQ_API_KEY,
 })
 
+const groqSTT = new ChatGroq({
+    // model: "openai/gpt-oss-120b",
+    // temperature: 0,
+    // maxTokens: undefined,
+    // maxRetries: 2,
+    // apiKey:process.env.GROQ_API_KEY,
+})
+
 const openRouter = new ChatOpenRouter({
 //   model: "deepseek/deepseek-chat",
   model: "deepseek/deepseek-v4.1-flash-1017",
