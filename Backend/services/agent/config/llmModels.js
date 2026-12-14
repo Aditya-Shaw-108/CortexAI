@@ -14,7 +14,8 @@ const  ollama = new ChatOllama({
 
 
 const groq = new ChatGroq({
-    model: "openai/gpt-oss-120b",
+    // model: "openai/gpt-oss-120b",
+    model: "openai/gpt-oss-20b",
     temperature: 0,
     maxTokens: undefined,
     maxRetries: 2,
@@ -22,11 +23,9 @@ const groq = new ChatGroq({
 })
 
 const groqSTT = new ChatGroq({
-    // model: "openai/gpt-oss-120b",
-    // temperature: 0,
-    // maxTokens: undefined,
-    // maxRetries: 2,
-    // apiKey:process.env.GROQ_API_KEY,
+    model: "whisper-large-v3-turbo",
+    temperature: 0,
+    apiKey:process.env.GROQ_API_KEY,
 })
 
 const openRouter = new ChatOpenRouter({
@@ -46,6 +45,7 @@ const getModel =(agent)=>{
         case "router" : return groq;
         case "chat" : return groq;
         case "coding" : return openRouter;
+        case "STT" : return groqSTT;
         default: return groq;
     }
 }

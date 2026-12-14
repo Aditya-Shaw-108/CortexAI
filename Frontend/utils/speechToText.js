@@ -1,3 +1,5 @@
+import speechToText from "../src/features/speechToTText";
+
 let mediaRecorder;
 let audioChunks = [];
 

@@ -11,6 +11,7 @@ import { addConversation, setConvoID, setConvoTitle} from "../../../redux/conver
 import updateConversation from "../../../features/updateConversation";
 import { FileText, Presentation, Zap, MessageSquare, Code2, ImageIcon, Globe } from "lucide-react";
 import { startRecording,stopRecording } from "../../../../utils/speechToText";
+import speechToText from "../../../features/speechToTText";
 
 const ChatInput = ()=>{
     const [text,setText] = useState('') 
@@ -40,7 +41,7 @@ const ChatInput = ()=>{
     const handleKeyDown = async (e) => {
         if (e.key === "Enter" && !e.shiftKey) {
             if(text.trim()){
-                await handleSendbtn();
+                await handleSendbtn(text);
             }
         }   
     };
@@ -59,7 +60,7 @@ const ChatInput = ()=>{
         }
     }
 
-    const handleSendbtn = async () => {
+    const handleSendbtn = async (text) => {
         let currentConvoId = convoId;
 
         if (!currentConvoId) {
@@ -111,8 +112,11 @@ const ChatInput = ()=>{
             else{
                 setRecording(false)
                 const data = await stopRecording()
-                // console.log("recording stopped ",recording)
-                console.log(data)
+                const response = await speechToText(data);
+                // console.log(data)
+                console.log("this is backend",response,response.text)
+                setText(response.text)
+                await handleSendbtn(response.text)
             }
 
         }catch(err){
@@ -143,7 +147,7 @@ const ChatInput = ()=>{
                 </div>
 
                 <div className={styles['chatInput-Container-icons-right-sideicon']}>
-                    <button disabled={!text.trim()}  onClick={ handleSendbtn}> <LuSendHorizontal /> </button>
+                    <button disabled={!text.trim()}  onClick={()=> handleSendbtn(text)}> <LuSendHorizontal /> </button>
                 </div>
 
             </div>
