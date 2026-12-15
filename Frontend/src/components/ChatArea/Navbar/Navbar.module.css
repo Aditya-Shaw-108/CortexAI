@@ -1,19 +1,24 @@
 .navbar-container {
   height: 60px;
   width: 100%;
+  min-width: 0;
   padding: 0 16px;
   background-color: var(--bg-primary);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   flex-shrink: 0;
+  box-sizing: border-box;
   user-select: none;
 }
 
 .navbar-container-chat-title-display {
   width: fit-content;
+  min-width: 0;
   max-width: 60%;
+  flex: 0 1 auto;
   padding: 8px 12px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -22,6 +27,7 @@
   align-items: center;
   gap: 10px;
   color: var(--text-main);
+  box-sizing: border-box;
   transition: border-color 0.2s ease;
 }
 
@@ -36,6 +42,7 @@
 }
 
 .navbar-container-chat-title-display p {
+  min-width: 0;
   font-size: 14px;
   font-weight: 600;
   color: var(--text-main);
@@ -48,6 +55,7 @@
 .navbar-container-msg-count-display {
   width: auto;
   min-width: 110px;
+  flex-shrink: 0;
   padding: 6px 12px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -57,6 +65,7 @@
   justify-content: space-between;
   gap: 12px;
   color: var(--text-main);
+  box-sizing: border-box;
   transition: border-color 0.2s ease;
 }
 
@@ -83,6 +92,75 @@
   color: var(--text-main);
 }
 
+@media (max-width: 768px) {
+  .navbar-container {
+    height: 54px;
+    padding: 0 10px;
+  }
 
-   /* RESPONSIVE MEDIA QUERY */
+  .navbar-container-chat-title-display {
+    max-width: 58%;
+    padding: 6px 10px;
+    gap: 8px;
+  }
 
+  .navbar-container-chat-title-display p {
+    font-size: 13px;
+  }
+
+  .navbar-container-msg-count-display {
+    min-width: auto;
+    padding: 5px 10px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-container {
+    height: 48px;
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .navbar-container-chat-title-display {
+    max-width: 56%;
+    padding: 5px 8px;
+    gap: 6px;
+  }
+
+  .navbar-container-chat-title-display svg {
+    font-size: 16px;
+  }
+
+  .navbar-container-chat-title-display p {
+    font-size: 12.5px;
+  }
+
+  .navbar-container-msg-count-display {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+
+  .navbar-container-msg-count-display p {
+    font-size: 10px;
+  }
+
+  .navbar-container-msg-count-display span {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .navbar-container {
+    padding: 0 4px;
+  }
+
+  .navbar-container-msg-count-display p {
+    display: none;
+  }
+
+  .navbar-container-chat-title-display {
+    max-width: 75%;
+  }
+}

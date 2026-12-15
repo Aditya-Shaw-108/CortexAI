@@ -12,6 +12,10 @@ import updateConversation from "../../../features/updateConversation";
 import { FileText, Presentation, Zap, MessageSquare, Code2, ImageIcon, Globe } from "lucide-react";
 import { startRecording,stopRecording } from "../../../../utils/speechToText";
 import speechToText from "../../../features/speechToTText";
+import { IoMicOffSharp } from "react-icons/io5";
+import { FaStop } from "react-icons/fa";
+import { FaStopCircle } from "react-icons/fa";
+import { FaRegStopCircle } from "react-icons/fa";
 
 const ChatInput = ()=>{
     const [text,setText] = useState('') 
@@ -107,14 +111,11 @@ const ChatInput = ()=>{
             if(recording === false){
                 setRecording(true)
                 await startRecording()
-                console.log("is recording",recording)
             }
             else{
                 setRecording(false)
                 const data = await stopRecording()
                 const response = await speechToText(data);
-                // console.log(data)
-                console.log("this is backend",response,response.text)
                 setText(response.text)
                 await handleSendbtn(response.text)
             }
@@ -143,7 +144,7 @@ const ChatInput = ()=>{
 
                 <div className={styles['chatInput-Container-icons-left-sideicon']}>
                     <GoPaperclip className={styles['chatInput-Container-icons-paperclip']}/>
-                    <IoMicSharp className={styles['chatInput-Container-icons-mic']} onClick={handleMic}/>
+                    {recording?(<FaRegStopCircle className={styles['chatInput-Container-icons-mic']} onClick={handleMic}/>):(<IoMicSharp  className={styles['chatInput-Container-icons-mic']} onClick={handleMic}/>)}
                 </div>
 
                 <div className={styles['chatInput-Container-icons-right-sideicon']}>

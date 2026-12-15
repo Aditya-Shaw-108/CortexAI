@@ -1,5 +1,7 @@
 .chatInput-Container {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 108px;
   margin: 0 auto 0 auto;
   padding: 12px 14px;
@@ -23,6 +25,7 @@
 
 .chatInput-Container-agents-container {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -76,7 +79,7 @@
   font-weight: 600;
 }
 
-/* Textarea */
+
 .chatInput-Container textarea {
   width: 100%;
   min-height: 46px;
@@ -97,9 +100,10 @@
   color: var(--text-muted);
 }
 
-/* Bottom Icons Row */
+
 .chatInput-Container-icons {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -110,6 +114,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .chatInput-Container-icons-paperclip,
@@ -120,6 +125,8 @@
   border-radius: var(--radius-md);
   color: var(--text-muted);
   cursor: pointer;
+  flex-shrink: 0;
+  box-sizing: border-box;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
 }
 
@@ -137,6 +144,7 @@
 .chatInput-Container-icons-right-sideicon {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .chatInput-Container-icons-right-sideicon button {
@@ -170,3 +178,87 @@
   box-shadow: none;
 }
 
+@media (max-width: 600px) {
+  .chatInput-Container {
+    min-height: auto;
+    padding: 10px 12px;
+    gap: 6px;
+    border-radius: 20px;
+  }
+
+  .chatInput-Container-agents-container {
+    gap: 6px;
+  }
+
+  .chatInput-Container-agents-container-agent {
+    padding: 5px 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .chatInput-Container-agents-container-agent svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .chatInput-Container textarea {
+    min-height: 38px;
+    max-height: 130px;
+    font-size: 14px;
+  }
+
+  .chatInput-Container-icons-right-sideicon button {
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chatInput-Container {
+    padding: 8px 10px;
+  }
+
+  .chatInput-Container-icons-paperclip,
+  .chatInput-Container-icons-mic {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+
+  .chatInput-Container-icons-right-sideicon button {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .chatInput-Container {
+    padding: 6px 8px;
+  }
+
+  .chatInput-Container-agents-container-agent {
+    padding: 4px 8px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .chatInput-Container textarea {
+    min-height: 34px;
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 500px) {
+  .chatInput-Container {
+    min-height: auto;
+    padding: 6px 10px;
+    gap: 4px;
+  }
+
+  .chatInput-Container textarea {
+    min-height: 32px;
+    max-height: 80px;
+  }
+}

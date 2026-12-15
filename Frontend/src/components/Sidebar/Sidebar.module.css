@@ -4,6 +4,7 @@
 
 .sidebar-container {
   height: 100vh;
+  height: 100dvh;
   width: 260px;
   background-color: var(--bg-primary);
   padding: 10px;
@@ -11,6 +12,8 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  box-sizing: border-box;
+  overflow: hidden;
   user-select: none;
   scrollbar-width: none;
 }
@@ -89,6 +92,8 @@
 
 .sidebar-container-convo-container {
   flex: 1;
+  min-height: 0;
+  min-width: 0;
   width: 100%;
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -100,6 +105,7 @@
   overflow-y: auto;
   scrollbar-width: none;
   margin-bottom: 8px;
+  box-sizing: border-box;
 }
 
 .sidebar-container-convo-container > span {
@@ -113,6 +119,7 @@
 
 .sidebar-container-convo-container-convos {
   width: 100%;
+  min-width: 0;
   background-color: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
@@ -124,6 +131,7 @@
   color: var(--text-muted);
   font-size: 14px;
   cursor: pointer;
+  box-sizing: border-box;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -133,6 +141,8 @@
 }
 
 .sidebar-container-convo-container-convos p {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -223,11 +233,71 @@
   color: var(--text-main);
 }
 
-/* ==========================================
-   RESPONSIVE MEDIA QUERY
-   ========================================== */
-@media (max-width: 768px) {
+
+@media (max-width: 1024px) {
   .sidebar-container {
-    width: 240px;
+    width: 220px;
+  }
+
+  .sidebar-container[style*="80px"] {
+    width: 64px !important;
   }
 }
+
+@media (max-width: 900px) {
+  .sidebar-container {
+    width: 195px;
+    padding: 8px;
+  }
+
+  .sidebar-container[style*="80px"] {
+    width: 56px !important;
+    padding: 8px 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar-container:not([style*="80px"]) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    width: min(270px, 80vw);
+    height: 100vh;
+    height: 100dvh;
+    padding: 12px;
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.85);
+  }
+
+  .sidebar-container[style*="80px"] {
+    width: 46px !important;
+    padding: 8px 4px;
+  }
+
+  .sidebar-container[style*="80px"] .sidebar-container-topmost-appNameDisplay,
+  .sidebar-container[style*="80px"] .sidebar-container-newChat-btn,
+  .sidebar-container[style*="80px"] .sidebar-container-bottomMost-userDisplay {
+    padding: 9px 4px;
+  }
+
+  .sidebar-container[style*="80px"] .sidebar-container-convo-container {
+    padding: 6px 3px;
+  }
+
+  .sidebar-container[style*="80px"] .sidebar-container-convo-container-convos {
+    padding: 7px 3px;
+  }
+
+  .sidebar-container[style*="80px"] .sidebar-container-bottomMost-userDisplay img {
+    height: 22px;
+  }
+}
+
+@media (max-width: 400px) {
+  .sidebar-container[style*="80px"] {
+    width: 42px !important;
+    padding: 6px 3px;
+  }
+}
+
