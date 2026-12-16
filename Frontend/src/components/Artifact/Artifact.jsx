@@ -59,12 +59,11 @@ const Artifact = () => {
             <!DOCTYPE html>
             <html>
               <head>
-              <style>html,body{margin:0;min-height:100vh;background:#0b0b0f;}</style>
                 <style>${cssFile}</style>
               </head>
               <body>
                 ${htmlFile}
-                <script>${jsFile}</script>
+                <script>${jsFile}<\/script>
               </body>
             </html>
         `;
