@@ -4,7 +4,7 @@ const routerAgent = async (state) =>{
    try{
       const llm =  getModel("router");
     
-    console.log(state.agent)
+   //  console.log(state.agent,"from router agent line 7")
     if(state.agent && state.agent!=='auto'){
       return{
         ...state,

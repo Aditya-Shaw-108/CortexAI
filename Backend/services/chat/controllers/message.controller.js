@@ -6,7 +6,6 @@ const createMessage = async (req,res)=>{
     try{
         const conversationId = req.params.id;
         const {content,role,images,artifacts} = req.body;
-        console.log(artifacts)
 
         const convo = await conversationModel.findOne({
             _id:conversationId,

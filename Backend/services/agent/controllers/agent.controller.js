@@ -22,7 +22,7 @@ const agentController = async(req,res)=>{
         await addMsg(conversationId,"user",prompt)
         await addMsg(conversationId,"assistant",response)
 
-        console.log(result)
+        // console.log(result," from agent Controller line 25")
 
         await axios.post(`${process.env.MESSAGE_ROUTE}messages/createMessage/${conversationId}`,{
             role : "assistant",

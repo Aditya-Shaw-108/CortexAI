@@ -1,16 +1,5 @@
-import { ChatOpenAI } from "@langchain/openai"
-import { ChatOllama } from "@langchain/ollama"
 import { ChatGroq } from "@langchain/groq"
 import { ChatOpenRouter } from "@langchain/openrouter";
-
-const  ollama = new ChatOllama({
-    // model: "llama3.2", // Changed from "llama2" to  "llama3.2")
-    model: "qwen3.5:4b",
-    baseUrl: "http://127.0.0.1:11434",
-    temperature: 0,
-    think: false
-    
-});
 
 
 const groq = new ChatGroq({

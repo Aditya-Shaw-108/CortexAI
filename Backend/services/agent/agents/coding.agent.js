@@ -4,16 +4,18 @@ import * as z from "zod";
 const codingAgent = async (state) =>{
     try{
       const intentLLm = await getModel("intent");
-    const llm = await getModel("coding")
+      const llm = await getModel("coding")
 
     const prompt = `
 You are an Intent Analyzer for a coding agent.
 
 Your task is to analyze the user's query and identify their primary intent.
 
+Routing Priority Rule: Classify requests based on the intended output and implementation, not merely the programming language mentioned. If a user requests something that can reasonably be built as a website, browser-based game, web application, interactive UI, or web-based tool, route it to web_development, even if the implementation uses HTML, CSS, JavaScript, Canvas, or other web technologies. Route to general_coding only when the task is primarily about standalone programming, DSA, algorithms, CLI tools, automation, desktop applications, system programming, or non-web software. For ambiguous requests, prioritize web_development when a browser-based implementation is a natural solution.
+
 Return ONLY ONE WORD from the following categories:
 
-- web_development: When the user wants to build, create, modify, or implement websites, web applications, or web-based services. This includes frontend development (HTML, CSS, JavaScript, React, Next.js, Vue), backend development (Node.js, Express, APIs, databases, authentication), and full-stack development.
+- web_development:  When the user wants to build, create, modify, or implement websites, web applications, or web-based services. This includes frontend development (HTML, CSS, JavaScript, React, Next.js, Vue), backend development (Node.js, Express, APIs, databases, authentication), and full-stack development. If a user's prompt can reasonably be implemented using web development, always prioritize web development as the primary approach.
 - general_coding: When the user wants to write, create, implement, or solve programming tasks that are not primarily related to web development. This includes DSA, algorithms, competitive programming, C++, Python, Java, automation scripts, CLI applications, desktop applications, system programming, machine learning, data science, and embedded programming.
 - debugging: When the user wants to fix errors, bugs, or unexpected behavior in code.
 - analyzing: When the user wants to review, evaluate, or analyze existing code or its logic.
@@ -34,7 +36,7 @@ User Query: ${state.prompt}
     .trim()
     .toLowerCase();
 
-    console.log(intent);
+    // console.log(intent);
 
     if(intent==="web_development"){
         const prompt =`
@@ -118,10 +120,8 @@ Strict JSON Output Rules:
 ${state.prompt}
         `
         const res = await llm.invoke(prompt)
-        // console.log(res)
         const data = JSON.parse(res.content)
 
-        // console.log(data)
         return{
             ...state,
             aiResponse:"Code Generated Sucesfully",
@@ -156,7 +156,8 @@ Your task is to understand the user's request and provide accurate, helpful, and
 8. Do not assume missing information.
 9. If the request is ambiguous, ask for clarification.
 10. Be concise but sufficiently detailed.
-
+11. Responsive Functionality: Whenever generating or implementing a web application, website, browser-based game, or interactive tool, ensure that all features and functionality work properly on both mobile phones and laptops/desktops. Implement responsive layouts and adaptive controls, support both touch and mouse interactions, handle different screen sizes and orientations, and ensure that buttons, navigation, inputs, gameplay, and other interactive elements remain fully functional across devices. Do not limit responsiveness to visual appearance; actual functionality and user interactions must work seamlessly on both mobile and desktop devices.
+12. Fully Functional Implementation: Every generated feature, button, form, control, navigation element, and interactive component must have its actual intended functionality implemented and working, not merely exist for visual appearance. Never include dummy buttons, placeholder interactions, non-functional controls, or features that only look interactive. Implement the complete underlying logic, event handling, state management, validations, and necessary integrations. Ensure all functionality works correctly on both mobile phones and laptops/desktops, including touch and mouse interactions. If a feature cannot be fully implemented, clearly mention the limitation instead of presenting it as functional.
 ## Response Structure
 
 Use only the relevant headings from the following structure. Do not force every heading into every response.
