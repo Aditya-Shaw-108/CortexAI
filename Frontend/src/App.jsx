@@ -13,6 +13,8 @@ import ProtectedRoute from './components/ProtectedRoute'
 const App = ()=>{
 
   const dispatch = useDispatch()
+  const convoId = useSelector(state => state.conversation.convoID)
+  const link = `/${convoId}` 
 
   useEffect(()=>{
     async function getdata(){
@@ -23,12 +25,20 @@ const App = ()=>{
     getdata();
   },[dispatch])
 
+  console.log("this is link",link)
+
   return <>
 
   <Routes>
     <Route path='/auth' element={<Auth />}></Route>
 
-    <Route element={<ProtectedRoute />}><Route path="/" element={<Homepg />} /></Route>
+    {/* <Route element={<ProtectedRoute />}><Route path='/:convoId' element={<Homepg />} /></Route> */}
+
+
+    <Route element={<ProtectedRoute />}>
+      <Route path='/' element={<Homepg />} />
+      <Route path='/:convoId' element={<Homepg />} />
+    </Route>
 
   </Routes>
   

@@ -18,17 +18,22 @@ import { setArtifacts, setMessages } from '../../redux/messageSlice';
 import { MdDeleteOutline } from "react-icons/md";
 import deleteConversation from '../../features/deleteConversation';
 import getMsg from '../../features/getMessages';
+import { useNavigate } from 'react-router-dom';
 
 
 const Sidebar = ()=>{
 
+    const navigate = useNavigate();
+
     const [sidebarCollapse,setSidebarCollapse] = useState(false)
     const [activeConvo, setActiveConvo] = useState(null);
+    
     
     const dispatch = useDispatch();
 
     const conversations = useSelector((state) => state.conversation.conversations);
-    const convoTitle = useSelector((state)=> state.conversation.convoTitle)
+    const convoTitle = useSelector((state)=> state.conversation.convoTitle);
+    const currentConvoID = useSelector((state) => state.conversation.convoID);
 
     const userData = useSelector((state) => state.user.userData);
 
@@ -62,7 +67,7 @@ const Sidebar = ()=>{
 
     const lastArtifact = lastArtifactMsg?.artifacts?.at(-1) ?? null;
 
-    console.log(lastArtifact);
+    
     dispatch(setMessages(messages));
     dispatch(setArtifacts([lastArtifact]));
 };
@@ -76,41 +81,45 @@ const Sidebar = ()=>{
             dispatch(setConvoID(null))
             dispatch(setConvoTitle(null))
             dispatch(setArtifacts([]))
+            navigate('/')
         }catch (err) {
             console.log(err);
         }
     }
 
+    
 
     const handleDelete = async (convoId) => {
-    try {
-        setActiveConvo(convoId)
-        await deleteConversation(convoId);
+        try {
+            const isDeletingActive = (activeConvo === convoId || currentConvoID === convoId);
 
-        dispatch(setConversations(
-            conversations.filter(convo => convo._id !== convoId)
-        ));
-        
-        console.log(activeConvo)
+            await deleteConversation(convoId);
 
-        if (activeConvo === convoId) {
-            setActiveConvo(null);
-            dispatch(setMessages([]));
-            dispatch(setConvoID(null));
-            dispatch(setConvoTitle(null));
+            dispatch(setConversations(conversations.filter(convo => convo._id !== convoId)));
+
+
+            if (isDeletingActive) {
+                setActiveConvo(null);
+                dispatch(setMessages([]));
+                dispatch(setConvoID(null));
+                dispatch(setConvoTitle(null));
+                dispatch(setArtifacts([]));
+                navigate('/');
+            }
+        } catch (err) {
+            console.error('Failed to delete conversation:', err);
         }
-
-    } catch (err) {
-        console.log(err);
-    }
-    }
+    };
 
     const handleLogout = async()=>{
         try{
-            console.log("hi")
             const data = await logout()
             dispatch(setUserdata(null))
             console.log(data)
+            dispatch(setMessages([]));
+            dispatch(setConvoID(null));
+            dispatch(setConvoTitle(null));
+            dispatch(setArtifacts([]))
         }catch (err) {
             console.log(err);
         }
@@ -124,12 +133,13 @@ const Sidebar = ()=>{
         setActiveConvo(convoId)
         dispatch(setConvoTitle(title))
         dispatch(setConvoID(convoId))
+        navigate(`/${convoId}`)
     }
 
     if(sidebarCollapse==true){
 
         return (
-            <div className={styles['sidebar-container']} style={{width:"80px"}}>
+            <div className={`${styles['sidebar-container']} ${styles['sidebar-container-collapsed']}`} style={{width:"80px"}}>
 
         <div className={styles['sidebar-container-topmost-appNameDisplay']} style={{display: "flex",alignItems: "center",justifyContent: "center"}}>
             <BsLayoutSidebarReverse onClick={handleSidebarCollapse}/>
@@ -160,7 +170,7 @@ const Sidebar = ()=>{
         )
 
 
-    }
+    } 
 
 
     return<>
@@ -183,17 +193,19 @@ const Sidebar = ()=>{
             {conversations.length=== 0 ? ( <span>No recent conversations</span> ) : (<span>Recent</span>)}
 
             {conversations.map((convo,idx)=>(
-                <div key={idx} onClick={()=>handleConvo(convo._id,convo.title)} 
-                   className={`${styles['sidebar-container-convo-container-convos']} ${activeConvo === convo._id ? styles.active : ""}`}>
-                    <CiChat1 />
-                   <p>{convo?.title}</p>
-                   <MdDeleteOutline
+            <div key={idx} onClick={()=>handleConvo(convo._id,convo.title)} 
+            className={`${styles['sidebar-container-convo-container-convos']} ${activeConvo === convo._id ? styles.active : ""}`}>
+                <CiChat1 />
+                <p>{convo?.title}</p>
+                     <MdDeleteOutline
                         onClick={(e) => {
-                        e.stopPropagation();
-                        handleDelete(convo._id);
+                            e.stopPropagation();
+                            e.preventDefault();
+                            handleDelete(convo._id);
                         }}
-                    />
-            </div>
+                    />  
+                </div>
+                
             ))}
         </div>
 

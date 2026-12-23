@@ -301,3 +301,10 @@
   }
 }
 
+
+@media (max-width: 500px) {
+  .sidebar-container-collapsed {
+    display: none;
+  }
+}
+

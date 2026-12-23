@@ -12,12 +12,11 @@ import updateConversation from "../../../features/updateConversation";
 import { FileText, Presentation, Zap, MessageSquare, Code2, ImageIcon, Globe } from "lucide-react";
 import { startRecording,stopRecording } from "../../../../utils/speechToText";
 import speechToText from "../../../features/speechToTText";
-import { IoMicOffSharp } from "react-icons/io5";
-import { FaStop } from "react-icons/fa";
-import { FaStopCircle } from "react-icons/fa";
 import { FaRegStopCircle } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 const ChatInput = ()=>{
+    const navigate = useNavigate();
     const [text,setText] = useState('') 
     const [recording,setRecording] = useState(false)
     
@@ -58,6 +57,7 @@ const ChatInput = ()=>{
             dispatch(addConversation(data.convo))
             dispatch(setConvoTitle(title))
             dispatch(setConvoID(newconvoId))
+            navigate(`/${newconvoId}`)
             return newconvoId
         }catch (err) {
             console.log(err);

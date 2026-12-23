@@ -206,8 +206,6 @@ const MessageBubble = ({role,msg,images})=>{
   {msg}
 </Markdown>
 
-
-
         <div className={styles['MessageBubble-role-assistant-images-container']}>
             {images.map((image,idx)=>(
             <img key={idx} src={image} alt="image" loading="lazy" onError={e => (e.target.style.display = 'none')} />

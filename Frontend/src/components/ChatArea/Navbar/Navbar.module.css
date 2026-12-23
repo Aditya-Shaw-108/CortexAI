@@ -164,3 +164,15 @@
     max-width: 75%;
   }
 }
+/* 
+.navbar-container-sidebar-collapsebtn {
+  display: none;
+}
+
+@media (max-width: 500px) {
+  .navbar-container-sidebar-collapsebtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+} */
