@@ -8,7 +8,7 @@ import { useDispatch } from 'react-redux'
 import { setUserdata , setLoading } from './redux/userSlice'
 import { useSelector } from 'react-redux';
 import ProtectedRoute from './components/ProtectedRoute'
-
+import { ToastContainer } from 'react-toastify';
 
 const App = ()=>{
 
@@ -28,6 +28,20 @@ const App = ()=>{
   console.log("this is link",link)
 
   return <>
+
+  <ToastContainer
+    position="top-center"
+    autoClose={2000}
+    hideProgressBar={false}
+    newestOnTop
+    closeOnClick={false}
+    rtl={false}
+    pauseOnFocusLoss={false}
+    draggable
+    pauseOnHover={false}
+    theme="dark"
+    // transition={Bounce}
+    />
 
   <Routes>
     <Route path='/auth' element={<Auth />}></Route>

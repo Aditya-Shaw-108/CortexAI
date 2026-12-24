@@ -19,7 +19,7 @@ import { MdDeleteOutline } from "react-icons/md";
 import deleteConversation from '../../features/deleteConversation';
 import getMsg from '../../features/getMessages';
 import { useNavigate } from 'react-router-dom';
-
+import { toast } from 'react-toastify';
 
 const Sidebar = ()=>{
 
@@ -136,6 +136,15 @@ const Sidebar = ()=>{
         navigate(`/${convoId}`)
     }
 
+    const handlePayment = async()=>{
+            try{
+                console.log("clicked")
+                toast.info("Coming Soon")
+            }catch(err){
+                console.log("SomeThing went wrong while uploading file ",err)
+            }
+        }
+
     if(sidebarCollapse==true){
 
         return (
@@ -217,7 +226,7 @@ const Sidebar = ()=>{
                 <p>{userData?.user?.name || 'User'}</p>
                 <span>free</span>
             </div>
-            <RiCoinsFill />
+            <RiCoinsFill onClick={handlePayment}/>
             <IoLogOutOutline onClick={handleLogout}/>
 
         </div>

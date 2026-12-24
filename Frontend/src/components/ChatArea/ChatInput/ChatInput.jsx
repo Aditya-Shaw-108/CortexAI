@@ -14,6 +14,8 @@ import { startRecording,stopRecording } from "../../../../utils/speechToText";
 import speechToText from "../../../features/speechToTText";
 import { FaRegStopCircle } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { setIsLoading } from "../../../redux/messageSlice";
+ import { ToastContainer, toast } from 'react-toastify';
 
 const ChatInput = ()=>{
     const navigate = useNavigate();
@@ -45,6 +47,7 @@ const ChatInput = ()=>{
         if (e.key === "Enter" && !e.shiftKey) {
             if(text.trim()){
                 await handleSendbtn(text);
+                setText('')
             }
         }   
     };
@@ -89,6 +92,7 @@ const ChatInput = ()=>{
         }));
 
         setText('');
+        dispatch(setIsLoading(true))
 
         const data = await chatAgent(text.trim(), currentConvoId,selectedAgent );
         if(convoIdRef.current === currentConvoId){
@@ -99,6 +103,7 @@ const ChatInput = ()=>{
             }));
             console.log(data.artifacts)
             if(data.artifacts?.length > 0) dispatch(setArtifacts(data.artifacts))
+                dispatch(setIsLoading(false))
         }
     };
 
@@ -125,6 +130,14 @@ const ChatInput = ()=>{
         }
     }
 
+    const handleFileUpload = async()=>{
+        try{
+            toast.info("Coming Soon")
+        }catch(err){
+            console.log("SomeThing went wrong while uploading file ",err)
+        }
+    }
+
 
 
     return(
@@ -143,7 +156,7 @@ const ChatInput = ()=>{
             <div className={styles['chatInput-Container-icons']}>
 
                 <div className={styles['chatInput-Container-icons-left-sideicon']}>
-                    <GoPaperclip className={styles['chatInput-Container-icons-paperclip']}/>
+                    <GoPaperclip className={styles['chatInput-Container-icons-paperclip']} onClick={handleFileUpload}/>
                     {recording?(<FaRegStopCircle className={styles['chatInput-Container-icons-mic']} onClick={handleMic}/>):(<IoMicSharp  className={styles['chatInput-Container-icons-mic']} onClick={handleMic}/>)}
                 </div>
 

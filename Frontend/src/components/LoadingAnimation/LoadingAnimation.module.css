@@ -1,0 +1,45 @@
+.row {
+  display: flex;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.label {
+  font-weight: 500;
+}
+
+
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes dots {
+  to {
+    clip-path: inset(0 -34% 0 0);
+  }
+}
