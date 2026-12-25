@@ -9,7 +9,7 @@ const Artifact = () => {
     const artifact = useSelector((state) => state.message?.artifacts[0]);
     const title = artifact?.title?.slice(0, 40) || "Artifact";
     const files = useMemo(() => (Array.isArray(artifact?.files) ? artifact.files : []), [artifact?.files]);
-    const [isCollapsed, setIsCollapsed] = useState(false);
+    const [isCollapsed, setIsCollapsed] = useState(true);
     const [viewMode, setViewMode] = useState("code");
     const [activeFile, setActiveFile] = useState("");
     const [copied, setCopied] = useState(false);

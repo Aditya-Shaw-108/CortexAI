@@ -20,12 +20,13 @@ import deleteConversation from '../../features/deleteConversation';
 import getMsg from '../../features/getMessages';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { setSidebarCollapse } from '../../redux/conversationSlice';
 
 const Sidebar = ()=>{
 
     const navigate = useNavigate();
 
-    const [sidebarCollapse,setSidebarCollapse] = useState(false)
+    // const [sidebarCollapse,setSidebarCollapse] = useState(false)
     const [activeConvo, setActiveConvo] = useState(null);
     
     
@@ -34,6 +35,7 @@ const Sidebar = ()=>{
     const conversations = useSelector((state) => state.conversation.conversations);
     const convoTitle = useSelector((state)=> state.conversation.convoTitle);
     const currentConvoID = useSelector((state) => state.conversation.convoID);
+    const sidebarCollapse = useSelector(state => state.conversation.sidebarCollapse)
 
     const userData = useSelector((state) => state.user.userData);
 
@@ -126,7 +128,7 @@ const Sidebar = ()=>{
     }
 
     const handleSidebarCollapse = ()=>{
-        sidebarCollapse? setSidebarCollapse(false) : setSidebarCollapse(true)
+        sidebarCollapse? dispatch(setSidebarCollapse(false)) : dispatch(setSidebarCollapse(true))
     }
 
     const handleConvo = (convoId,title)=>{
@@ -163,7 +165,7 @@ const Sidebar = ()=>{
   
 
             {conversations.map((convo,idx)=>(
-                <div key={idx} onClick={()=>handleConvo(convo._id)} 
+                <div key={idx} onClick={()=>handleConvo(convo._id,convo.title)} 
                    className={`${styles['sidebar-container-convo-container-convos']} ${activeConvo === convo._id ? styles.active : ""}`}  style={{display: "flex",alignItems: "center",justifyContent: "center"}}>
                     <CiChat1 />
             </div>

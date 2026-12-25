@@ -7,6 +7,7 @@ export const conversationSlice = createSlice({
         conversations:[],
         convoID:null,
         convoTitle:null,
+        sidebarCollapse:false,
     },
     reducers:{
         setConversations:(state,action)=>{
@@ -20,11 +21,14 @@ export const conversationSlice = createSlice({
         },
         setConvoID:(state,action)=>{
             state.convoID = action.payload
+        },
+        setSidebarCollapse:(state,action)=>{
+            state.sidebarCollapse = action.payload
         }
     }
 })
 
-export const { setConversations, addConversation,  setConvoTitle, setConvoID } = conversationSlice.actions;
+export const { setConversations, addConversation,  setConvoTitle, setConvoID ,setSidebarCollapse } = conversationSlice.actions;
 
 export default conversationSlice.reducer;
 

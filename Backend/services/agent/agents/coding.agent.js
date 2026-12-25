@@ -71,6 +71,12 @@ Use React, Next.js, Vue, or any other framework ONLY when explicitly requested b
 15. Keep the project single-page unless the user explicitly requests multiple pages.
 16. Do not use placeholder functionality when actual functionality is requested.
 17. Do not omit important sections or features from the user's requirements.
+8. Mobile-First & Device Compatibility: Always design and develop with mobile users as the priority. Every feature or interaction available on laptops must have an equivalent mobile-friendly implementation. Never assume users have a keyboard, mouse, or large screen. For example:
+- Games: WASD/arrow keys on laptops + on-screen touch controls on phones.
+- Navigation: Mouse interactions + touch-friendly menus.
+- Forms: Responsive inputs and mobile-friendly keyboards.
+- Controls: Keyboard shortcuts + accessible touch buttons.
+Core principle: Every feature must work properly on both mobile and desktop. Mobile should never feel like a downgraded version of desktop.
 
 ## Output Format
 
